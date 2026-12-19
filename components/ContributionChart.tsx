@@ -40,8 +40,8 @@ function ActivityWave({ totals, week }: { totals: number[]; week: number }) {
   return (
     <div className={styles.sea}>
       <svg aria-hidden="true" className={styles.swell} viewBox={`0 0 ${width} 84`} preserveAspectRatio="none">
-        <path d={`${line} V84 H0Z`} fill="#1b514f" />
-        <path d={line} stroke="#66bc9a" strokeWidth="2" fill="none" />
+        <path d={`${line} V84 H0Z`} fill="var(--wave-middle)" />
+        <path d={line} stroke="var(--wave-far)" strokeWidth="2" fill="none" />
         <path className={styles.foam} d={line} stroke="var(--cream)" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="10 60 3 31" />
       </svg>
       <div className={styles.marker} style={{ left: `${(boatWeek + .5) / totals.length * 100}%`, top: y[boatWeek] + 2 }}>

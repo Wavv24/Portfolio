@@ -1,7 +1,6 @@
 .about {
-  background: var(--cream);
-  color: var(--ground);
-  color-scheme: light;
+  background: var(--paper);
+  color: var(--text);
   padding-block: clamp(68px, 7.2vw, 108px);
 }
 .about-grid {
@@ -14,8 +13,8 @@
 .about-copy p { font-size: clamp(18px, 1.45vw, 20px); }
 .about-copy p + p { margin-top: 18px; }
 .about-copy .text-action { display: inline-flex; gap: 12px; margin-top: 24px; border-bottom: 1px solid; }
-.about-copy .text-action:is(:hover, :focus-visible) { color: #166654; border-color: transparent; }
-.about :focus-visible { outline-color: var(--ground); }
+.about-copy .text-action:is(:hover, :focus-visible) { color: var(--green); border-color: transparent; }
+.about :focus-visible { outline-color: var(--text); }
 
 /* The record slides out of the sleeve once. Its grooves keep turning. */
 .about-record {
@@ -26,6 +25,7 @@
   transform: rotate(-5deg);
 }
 .record-sleeve {
+  color: var(--ground);
   container-type: inline-size;
   position: relative;
   width: 66%;
@@ -75,13 +75,13 @@
 .school { display: flex; align-items: center; gap: 20px; }
 .school h3 { font-size: 24px; line-height: 1.15; margin-bottom: 6px; }
 .school p { font-size: 16px; line-height: 1.55; }
-.school small { display: inline-block; margin-top: 4px; font-size: 15px; font-weight: 700; color: #186350; }
+.school small { display: inline-block; margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--green); }
 .education.scroll-arrival .school { animation: track-in .62s ease-out backwards; }
 .education.scroll-arrival .school:last-child { animation-delay: .14s; }
 .school-logo { position: relative; width: var(--seal, 116px); aspect-ratio: 1; flex: none; border-radius: 50%; }
 .school-logo[tabindex="0"] { touch-action: pan-y; cursor: grab; }
 .school-logo[tabindex="0"]:active { cursor: grabbing; }
-.school-logo:focus-visible { outline-color: var(--ground); outline-offset: 1px; }
+.school-logo:focus-visible { outline-color: var(--text); outline-offset: 1px; }
 .school-logo-canvas { position: absolute; inset: 0; }
 .school-logo-canvas canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
 .school-logo-print { position: absolute; inset: 8%; overflow: hidden; border-radius: 50%; }
@@ -101,7 +101,7 @@
   align-items: center;
   gap: 28px;
   padding-left: 36px;
-  background: var(--ground);
+  background: var(--ticket, var(--ground));
   color: var(--cream);
 }
 .credential::before {
@@ -132,7 +132,7 @@
   position: absolute;
   left: -14px;
   top: -13px;
-  background: var(--cream);
+  background: var(--paper);
   border-radius: 50%;
 }
 .credential-stub::after { top: auto; bottom: -13px; }

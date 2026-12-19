@@ -76,7 +76,9 @@ All regular test-suite Formspree requests are intercepted; no email is sent. On 
 
 Assets, links, garden geometry, and chicken canvas paths come from the owner’s [Framer portfolio](https://ronanantoque.framer.website/), inspected on desktop/mobile December 5, 2026. No original visual asset is missing. On December 7, the owner requested a shorter hero introduction, a mobile developer role for GarantiyAid, removal of Dragon Grove, and additional motion.
 
-The coastal illustrations live in `components/Island.tsx` and `app/island.css`. Four independently paced waves frame the sunset, About section and footer. The vinyl, floating notes and bars follow a reggae-inspired rhythm. These are decorative animations and do not measure Spotify audio. The player loads only after a visitor presses Play.
+The sun and moon switch beside the sound control changes the entire site. Dark mode is the default. The browser saves the choice as `ronan:theme` when storage is available. Edit palettes in `app/theme.css`, shoreline art in `components/Island.tsx` and `app/island.css`, and the surfer in `components/surf-drawing.ts`. Both modes support reduced motion.
+
+Four independently paced waves frame the shoreline, About section and footer. The vinyl, floating notes and bars follow a reggae-inspired rhythm. These are decorative animations and do not measure Spotify audio. The player loads only after a visitor presses Play.
 
 The 2.6-second opening in `components/Opening.tsx` and `app/opening.css` introduces Ronan and Wavv as the portfolio renders underneath. Skip intro, Escape, Tab or scrolling dismisses it. Direct section links, reduced motion and browsers without scripting bypass it.
 

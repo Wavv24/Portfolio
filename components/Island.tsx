@@ -53,7 +53,7 @@ export function PalmCrown() {
 export function Island() {
   return (
     <svg className="island" viewBox="0 0 460 200" fill="currentColor" aria-hidden="true">
-      <g fill="#37746b">
+      <g fill="var(--distant-palm)">
         <path d="M384 122Q380 64 404 41Q384 76 395 122Z" />
         <g transform="translate(402 44) scale(.64) rotate(17)"><PalmCrown /></g>
       </g>
@@ -66,20 +66,53 @@ export function Island() {
   );
 }
 
-export function Sunset() {
+export function Horizon() {
   return (
     <svg className="sunset" viewBox="0 0 520 240" fill="none" aria-hidden="true">
-      <g className="sun">
-        <path fill="#f38b72" d="M171 85a94 94 0 0 1 178 0Z" />
-        <path fill="#f69d67" d="M169.5 90h181a94 94 0 0 1 3 16h-187a94 94 0 0 1 3-16Z" />
-        <path fill="#f5b65e" d="M166 111h188v13H166Z" />
-        <path fill="#f5ce72" d="M167 130h186l-9 34H176Z" />
-        <path stroke="#edba69" strokeWidth="2.5" strokeLinecap="round" d="m146 77-14-5m34-28-22-18m58-16 6 11m104 0 6-11m35 35 20-17m2 49 16-6" />
+      <g className="moon">
+        <circle cx="260" cy="72" r="71" fill="#9cdefb" opacity=".06" />
+        <circle cx="260" cy="72" r="60" fill="#a9e3ff" opacity=".12" />
+        <circle cx="260" cy="72" r="51" fill="#d5edee" />
+        <circle cx="256" cy="68" r="46" fill="#fff6d8" />
+        <g fill="#e9dcbd" opacity=".67">
+          <circle cx="227" cy="65" r="7" /><circle cx="237" cy="49" r="4" />
+          <circle cx="239" cy="68" r="2" /><circle cx="275" cy="94" r="8" />
+          <circle cx="263" cy="101" r="3" /><circle cx="282" cy="84" r="3" />
+        </g>
+        <path stroke="#98dbef" opacity=".52" strokeWidth="2" strokeLinecap="round" d="M124 92h55m-15 6h62m-27 6h33m68-21h45m-29 6h82m17 0h22" />
       </g>
-      <g className="flock" stroke="var(--cream)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-        <path className="gulls" d="M41 44q14-3 24 7 5-14 23-16M93 63q9-2 16 6 7-10 17-9M10 80q10-3 17 4 5-10 14-11" />
+      <g className="night-stars" fill="#e4f7ff">
+        <path d="m109 30 1.5 6 5.5 2-5.5 1.5-1.5 6.5-1.6-6.5L102 38l5.4-2ZM364 16l1.5 5 4.5 1.5-4.5 1.5-1.5 5-1.5-5-4.5-1.5 4.5-1.5Zm76 33 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" />
+        <path d="M29 76h.2m41-59h.4m79 46h.2m18-42h.4m154 27h.4m93-27h.2m77 44h.4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
       </g>
-      <path stroke="#578d84" strokeWidth="2" strokeLinecap="round" d="M66 103h56m-19-6h46m219-3h51m-13 6h60m-5-28h34" />
+      <g className="day-sky">
+        <g className="sun">
+          <path fill="#f38b72" d="M171 85a94 94 0 0 1 178 0Z" />
+          <path fill="#f69d67" d="M169.5 90h181a94 94 0 0 1 3 16h-187a94 94 0 0 1 3-16Z" />
+          <path fill="#f5b65e" d="M166 111h188v13H166Z" />
+          <path fill="#f5ce72" d="M167 130h186l-9 34H176Z" />
+          <path stroke="#edba69" strokeWidth="2.5" strokeLinecap="round" d="m146 77-14-5m34-28-22-18m58-16 6 11m104 0 6-11m35 35 20-17m2 49 16-6" />
+        </g>
+        <g className="flock" stroke="var(--cream)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+          <path className="gulls" d="M41 44q14-3 24 7 5-14 23-16M93 63q9-2 16 6 7-10 17-9M10 80q10-3 17 4 5-10 14-11" />
+        </g>
+        <path stroke="#578d84" strokeWidth="2" strokeLinecap="round" d="M66 103h56m-19-6h46m219-3h51m-13 6h60m-5-28h34" />
+      </g>
+    </svg>
+  );
+}
+
+export function Moonlight() {
+  return (
+    <svg className="moonlight" viewBox="0 0 260 100" preserveAspectRatio="none" fill="none" strokeLinecap="round" aria-hidden="true">
+      <g stroke="#b5f3ff" strokeWidth="2" opacity=".68">
+        <path d="M70 7h26m15 0h49m9 0h22M52 19h64m39 0h33m10 0h10M68 38h39m45 0h28m23 0h20M18 60h29m12 0h31m75 0h34M97 85h24m46 0h34" />
+        <path d="M106 13h75M61 26h22m24 0h73m13 0h14M21 46h50m69 0h43m5 0h20M48 69h31m9 0h50m68 0h24M55 93h26m40 0h25" />
+      </g>
+      <g stroke="#fff7db" strokeWidth="3">
+        <path d="M95 4h68M86 16h31m6 0h16M104 23h54M78 35h19m11 0h39M122 54h43M90 65h26M115 78h22" />
+        <path d="M112 9h49M126 29h42M98 42h68m15 0h8M85 50h37M133 62h20M54 73h23m66 0h31" />
+      </g>
     </svg>
   );
 }
@@ -87,9 +120,10 @@ export function Sunset() {
 export function Shoreline() {
   return (
     <div className="coast" id="coast" data-ambient="">
-      <div className="sky" aria-hidden="true"><Sunset /></div>
+      <div className="sky" aria-hidden="true"><Horizon /></div>
       <Tides interactive />
       <Island />
+      <Moonlight />
       <svg className="sun-path" viewBox="0 0 180 72" stroke="#ffd28c" strokeLinecap="round" fill="none" aria-hidden="true">
         <path strokeWidth="3" d="M12 5h27m6 0h79m12 0h13M57 18h83m7 0h17M41 33h42m6 0h20" />
         <path strokeWidth="2" d="M22 12h52m25 0h27M22 25h15m13 0h49M80 41h43m-77 9h39m4 0h10M78 62h25" />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Island, Sunset, Tides, Vinyl } from "./Island";
+import { Horizon, Island, Moonlight, Tides, Vinyl } from "./Island";
 import { Wavv } from "./Wavv";
 import { WaveTouch } from "./WaveTouch";
 
@@ -38,9 +38,10 @@ export function Opening() {
           <p>Kumusta, I’m</p>
           <div><span>R<Vinyl />nan</span> <span>Antoque</span></div>
         </div>
-        <Sunset />
+        <Horizon />
         <Island />
         <Tides />
+        <Moonlight />
         <div className="opening-ride">
           <svg className="wake" viewBox="0 0 180 34" fill="none" stroke="var(--cream)" strokeLinecap="round">
             <path strokeWidth="3" d="M4 18q26-6 55 0t54 0t59-1" />

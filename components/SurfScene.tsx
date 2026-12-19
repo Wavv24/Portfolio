@@ -12,7 +12,13 @@ export function SurfScene() {
     if (!element || !context) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0, phase = 0, start: number | null = null, visible = false;
-    const draw = () => drawSurf(context, element.clientWidth, element.clientHeight, reduced.matches ? 0 : phase);
+    let night = document.documentElement.dataset.theme === "dark";
+    const draw = () => drawSurf(context, element.clientWidth, element.clientHeight, reduced.matches ? 0 : phase, night);
+    const theme = new MutationObserver(() => {
+      night = document.documentElement.dataset.theme === "dark";
+      draw();
+    });
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       element.width = Math.round(element.clientWidth * ratio);
@@ -37,9 +43,9 @@ export function SurfScene() {
     reduced.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
-      cancelAnimationFrame(frame); size.disconnect(); visibility.disconnect();
+      cancelAnimationFrame(frame); size.disconnect(); visibility.disconnect(); theme.disconnect();
       reduced.removeEventListener("change", sync); document.removeEventListener("visibilitychange", sync);
     };
   }, []);
-  return <div id="surf" className="surf-scene"><canvas ref={canvas} role="img" aria-label="An illustrated chicken surfer riding a turquoise wave at sunset">An illustrated chicken surfer riding a turquoise wave at sunset.</canvas><WaveTouch /></div>;
+  return <div id="surf" className="surf-scene"><canvas ref={canvas} role="img" aria-label="An illustrated chicken surfing an ocean wave">An illustrated chicken surfing an ocean wave.</canvas><WaveTouch /></div>;
 }

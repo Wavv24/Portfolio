@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: var(--ground);
+  background: var(--page);
   animation: reveal-coast 2.6s cubic-bezier(.72,0,.24,1) both;
 }
 .opening-scene { position: absolute; inset: 0; isolation: isolate; overflow: hidden; }
@@ -17,11 +17,11 @@
   min-height: 44px;
   padding-inline: 8px;
   border: 0;
-  color: var(--cream);
+  color: var(--text);
   background: transparent;
   font-weight: 600;
 }
-.skip-intro:hover { color: var(--gold); }
+.skip-intro:hover { color: var(--honey); }
 .skip-intro span { font-size: 21px; }
 .opening-title {
   position: absolute;
@@ -33,7 +33,7 @@
 .opening-title p {
   font-size: clamp(18px, 2.2vw, 32px);
   font-weight: 600;
-  color: var(--gold);
+  color: var(--honey);
   animation: greet .5s ease-out backwards;
 }
 .opening-title div { font: 700 min(11.6vw, 18vh)/1.06 'Bricolage Grotesque', sans-serif; letter-spacing: -.042em; }
@@ -71,7 +71,7 @@
 .opening-ride .wake { position: absolute; right: 94%; bottom: 1%; width: 75%; animation: wash .45s ease-in-out infinite alternate; }
 .opening-edge { position: absolute; top: calc(100% - 1px); width: 100%; height: 12vh; transform: rotate(180deg); }
 .opening-edge .tides { height: 100%; }
-.opening-edge .shore { color: var(--ground); }
+.opening-edge .shore { color: var(--page); }
 @keyframes greet { from { opacity: 0; transform: translateY(16px); } }
 @keyframes name-arrive {
   from { opacity: 0; transform: translateY(.38em) rotate(-4deg); clip-path: inset(0 0 98%); }

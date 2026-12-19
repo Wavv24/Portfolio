@@ -1,5 +1,5 @@
 .stack {
-  --rule: 1px solid rgb(244 227 188 / 23%);
+  --rule: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
   --ink: #081f23;
   border-top: var(--rule);
   display: grid;
@@ -53,9 +53,9 @@
 }
 
 .tracks { --gutter: 56px; }
-.track { --accent: var(--leaf); border-bottom: var(--rule); }
-.track:nth-child(3n+2) { --accent: var(--gold); }
-.track:nth-child(3n) { --accent: var(--coral); }
+.track { --accent: var(--green); border-bottom: var(--rule); }
+.track:nth-child(3n+2) { --accent: var(--honey); }
+.track:nth-child(3n) { --accent: var(--highlight); }
 
 .track summary {
   display: grid;

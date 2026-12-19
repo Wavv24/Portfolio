@@ -50,7 +50,7 @@ try {
     await page.goto(base, { waitUntil: "domcontentloaded" });
     const intro = page.locator(".portfolio-intro");
     await intro.waitFor({ state: "visible", timeout: 3000 });
-    check(`${width}px: Wavv, vinyl and sunset open the portfolio`, await intro.locator(".opening-ride, .vinyl, .sunset").count() === 3);
+    check(`${width}px: Wavv, vinyl and moonlight open the portfolio`, await intro.locator(".opening-ride, .vinyl, .moon, .moonlight").count() === 4);
     await intro.evaluate(scene => {
       for (const animation of scene.getAnimations({ subtree: true })) {
         animation.pause();
@@ -67,6 +67,19 @@ try {
     await page.waitForLoadState("networkidle");
     check(`${width}px: no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const header = page.getByRole("banner");
+    const toggle = header.getByRole("switch", { name: "Dark mode" });
+    check(`${width}px: night is the default and both header controls fit`,
+      await toggle.getAttribute("aria-checked") === "true" &&
+      await toggle.evaluate(el => el.getBoundingClientRect().right <= innerWidth &&
+        el.getBoundingClientRect().left >= el.previousElementSibling.getBoundingClientRect().right) &&
+      await page.locator("#coast .moon").isVisible() && await page.locator("#coast .moonlight").isVisible());
+    await toggle.press("Enter");
+    check(`${width}px: Enter restores the sunset and light palette`,
+      await toggle.getAttribute("aria-checked") === "false" && await page.locator("#coast .sun").isVisible() &&
+      await page.locator("#coast .moonlight").isHidden() &&
+      await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme === "light"));
+    await toggle.click();
+    check(`${width}px: pointer returns to moonlight`, await page.locator("#coast .moonlight").isVisible());
     const brand = header.getByRole("link", { name: "Ronan Antoque", exact: true });
     check(`${width}px: Wavv home link and sound toggle fit the header`,
       await brand.getAttribute("href") === "#top" && await brand.locator('svg[viewBox="0 0 110 102"]').isVisible() &&
@@ -538,7 +551,7 @@ try {
   check("Reduced motion keeps the album, wave divider and credentials still", await reduced.locator(".about .record-disc, .about .record-boat, .sound-wave svg, .credential-art").evaluateAll(nodes =>
     nodes.length === 4 && nodes.every(el => getComputedStyle(el).animationName === "none")));
   check("Reduced motion keeps the island, waves, notes, vinyl and meters still", await reduced.locator(".wave-control").isHidden() &&
-    await reduced.locator(".swell, .sky, .sun, .palm-crown, .gulls, .sun-path path, .notes path, .vinyl, .offbeat i").evaluateAll(items => items.every(el => getComputedStyle(el).animationName === "none")));
+    await reduced.locator(".swell, .sky, .sun, .moon, .moonlight path, .night-stars, .palm-crown, .gulls, .sun-path path, .notes path, .vinyl, .offbeat i").evaluateAll(items => items.every(el => getComputedStyle(el).animationName === "none")));
   await reduced.route("**/chat/worker.mjs", route => route.abort());
   await reduced.getByRole("button", { name: "Ask Wavv" }).click();
   check("Reduced motion disables chat animation", await reduced.getByRole("dialog").evaluate(el => getComputedStyle(el).animationName === "none"));
@@ -577,6 +590,15 @@ try {
   const still = await surf.evaluate(canvas => canvas.toDataURL());
   await reduced.waitForTimeout(150);
   check("Reduced motion keeps surfing scene still", still === await surf.evaluate(canvas => canvas.toDataURL()));
+  const mode = reduced.getByRole("switch", { name: "Dark mode" });
+  await mode.press("Space");
+  check("A still surf scene redraws on theme change", still !== await surf.evaluate(canvas => canvas.toDataURL()));
+  await reduced.reload({ waitUntil: "networkidle" });
+  check("Light mode survives refresh", await mode.getAttribute("aria-checked") === "false" &&
+    await reduced.locator("#coast .moonlight").isHidden() && await reduced.locator("#coast .sun").isVisible());
+  await mode.press("Space");
+  check("Space restores night without animation", await mode.getAttribute("aria-checked") === "true" &&
+    await reduced.locator("#coast").evaluate(el => el.getAnimations({ subtree: true }).length === 0));
   await reduced.locator("#education").scrollIntoViewIfNeeded();
   for (const name of schools) {
     const seal = reduced.getByRole("group", { name: `Interactive 3D ${name} logo`, exact: true });

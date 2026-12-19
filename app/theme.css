@@ -1,0 +1,197 @@
+/* Keep the printed artwork and coral buttons on their original ink and paper. */
+:root {
+  --page: #091f2c;
+  --text: #f8eacb;
+  --surface: #123545;
+  --paper: #123543;
+  --field: #091f2c;
+  --preview: #234955;
+  --muted: #bfd4d5;
+  --foliage: #729796;
+  --highlight: var(--coral);
+  --honey: var(--gold);
+  --green: #7ad69f;
+  --error: #ffd2bc;
+  --distant-palm: #195060;
+  --island: #0b3040;
+  --wave-far: #377e99;
+  --wave-middle: #205875;
+  --wave-near: #123b55;
+  --moon-color: #deefff;
+  --ticket: var(--page);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --page: #fdf6e6;
+  --text: var(--ground);
+  --surface: #e1efe5;
+  --paper: var(--cream);
+  --field: #fffdf7;
+  --preview: #c4dcd4;
+  --muted: #415e5a;
+  --foliage: #617f75;
+  --highlight: #ac422f;
+  --honey: #88500d;
+  --green: #186350;
+  --ticket: var(--ground);
+  --error: #9e3125;
+  --distant-palm: #37746b;
+  --island: #225952;
+  --wave-far: #5fb0aa;
+  --wave-middle: #308b85;
+  --wave-near: #1f6968;
+  color-scheme: light;
+}
+.header-controls { display: flex; gap: 18px; align-items: center; }
+.theme-toggle {
+  padding: 0;
+  min-height: 44px;
+  width: 68px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 30px;
+}
+.theme-toggle span {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  aspect-ratio: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--foliage);
+  position: relative;
+  background: var(--surface);
+}
+.theme-toggle span::before {
+  content: "";
+  width: calc(50% - 6px);
+  aspect-ratio: 1;
+  position: absolute;
+  left: 3px;
+  border-radius: 50%;
+  background: var(--moon-color);
+  transform: translateX(calc(100% + 6px));
+  transition: transform .36s cubic-bezier(.2,.75,.25,1.2), background-color .3s;
+}
+.theme-toggle svg { position: relative; width: 27%; color: var(--muted); transition: transform .38s; }
+[data-theme="light"] .theme-toggle span::before { transform: none; background: var(--gold); }
+[data-theme="dark"] .theme-toggle svg:last-child,
+[data-theme="light"] .theme-toggle svg:first-child { color: var(--ground); }
+.theme-toggle:hover svg:first-child { transform: rotate(45deg); }
+.theme-toggle:hover svg:last-child { transform: rotate(-18deg); }
+@media (max-width: 970px) {
+  .header-controls { gap: 6px; }
+  .sound-toggle span { display: none; }
+  .site-header { column-gap: 16px; }
+  .theme-toggle { width: 60px; }
+}
+@media (max-width: 810px) {
+  .site-header { column-gap: 8px; }
+  .site-header .wordmark { gap: 6px; font-size: 22px; white-space: nowrap; }
+  .wordmark svg { width: 39px; }
+  .header-controls { gap: 2px; }
+}
+@media (max-width: 374px) {
+  .site-header { padding-inline: 16px; column-gap: 4px; }
+  .site-header .wordmark { font-size: 18px; }
+  .wordmark svg { width: 32px; }
+  .theme-toggle { width: 54px; }
+}
+@media (scripting: none) { .theme-toggle { display: none; } }
+
+/* The sky carries through the intro and the first shoreline. */
+.coast, .opening-scene { --horizon: 57%; }
+.opening-scene { --sun-x: 26%; --horizon: 65%; }
+@media (max-aspect-ratio: 4/5) {
+  .opening-scene { --sun-x: 24%; --horizon: 62%; }
+}
+.coast::before, .opening-scene::before, .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero { position: relative; isolation: isolate; }
+[data-theme="dark"] :is(.opening-scene, .coast)::before {
+  background:
+    radial-gradient(ellipse 33% 64% at var(--sun-x) var(--horizon), #6ab6cd80, transparent 85%),
+    linear-gradient(transparent 0%, #14364e 29%, #245670 var(--horizon), var(--page) 81%);
+}
+[data-theme="dark"] :is(.opening-scene, .hero, .coast)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/images/starlight.svg") 50% 70% / 680px 270px repeat;
+  mask-image: linear-gradient(transparent, black 23%, black 48%, transparent 67%);
+}
+[data-theme="dark"] .hero::after {
+  opacity: .72;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, transparent 25%, transparent 84%, #000);
+}
+[data-theme="light"] :is(.opening-scene, .coast)::before {
+  background: linear-gradient(transparent, #ffe1ac var(--horizon), var(--page) 85%);
+}
+[data-theme="dark"] :is(.day-sky, .sun-path),
+[data-theme="light"] :is(.moon, .night-stars, .moonlight) { display: none; }
+.day-sky .flock { stroke: var(--ground); }
+.moon {
+  filter: drop-shadow(0 0 18px #c6efff75);
+  animation: moonrise 1.2s cubic-bezier(.17,.85,.33,1) backwards;
+}
+.night-stars { animation: starlight 3.8s ease-in-out alternate infinite; }
+@keyframes moonrise { from { transform: translateY(64px); opacity: .15; } }
+@keyframes starlight { from { opacity: .48; } to { opacity: 1; } }
+.moonlight {
+  pointer-events: none;
+  position: absolute;
+  z-index: 6;
+  top: var(--horizon);
+  left: var(--sun-x);
+  transform: translateX(-50%);
+  height: 37%;
+  width: auto;
+  background: radial-gradient(ellipse 46% 55% at 50% 42%, #a6edff50, transparent);
+  mask-image: linear-gradient(#000, #000 24%, transparent);
+  filter: drop-shadow(0 0 4px #b0eeff80);
+}
+.moonlight path { animation: glint 2.8s ease-in-out infinite alternate; }
+.moonlight path + path { animation-delay: -2s; animation-duration: 2.1s; }
+.moonlight g + g path { animation-delay: -1.3s; }
+.moonlight g + g path + path { animation-delay: -.3s; }
+.opening-scene .moonlight { z-index: 5; height: 25%; width: min(58vw, 49vh); }
+[data-outside] :is(.night-stars, .moonlight path, .moon) { animation-play-state: paused; }
+[data-theme="dark"] .swell.far { --crest: #9ddbe6; }
+[data-theme="dark"] .swell.mid { --crest: #75bacc; }
+[data-theme="dark"] .swell.near { --crest: #40809b; }
+[data-theme="dark"] .swell.shore { --crest: #235066; }
+[data-theme="dark"] .accent-tides .swell { --crest: none; }
+[data-theme="light"] .developer-card { box-shadow: 0 10px 22px #7b4f2321; }
+.opening-scene .opening-title { z-index: 1; }
+.opening-scene .moon { transform-origin: 260px 120px; scale: .92; }
+.contact::before, .footer::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(17vw, 190px);
+  pointer-events: none;
+  background: var(--wave-middle);
+  mask: url("/images/contact-waves.png") center bottom / 100% 100% no-repeat;
+  opacity: .28;
+}
+.footer::before { height: 100px; mask-image: url("/images/footer-waves.png"); }
+[data-theme="light"] :is(.contact, .footer)::before { opacity: .12; }
+.footer .wrap { position: relative; }
+.footer .tides { isolation: isolate; }
+.garden-fallback path { stroke: var(--text); }
+.garden-fallback ellipse:last-child { fill: var(--text); }
+[data-theme="light"] .garden { background: radial-gradient(ellipse closest-side, #a6d9c9a6, transparent); }
+.portfolio-intro .skip-intro { background: var(--page); border-radius: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body, .about, .contact, .music-toggle, .swell { transition: background-color .4s, color .4s; }
+}

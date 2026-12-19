@@ -5,10 +5,12 @@ colors:
   ground: "#102f32"
   cream: "#f4e3bc"
   coral: "#ef927e"
-  muted: "#bed0c8"
-  surface: "#1c4143"
-  foliage: "#6f8c83"
-  preview: "#284e4e"
+  night: "#091f2c"
+  daylight: "#fdf6e6"
+  muted: "#bfd4d5"
+  surface: "#123545"
+  foliage: "#729796"
+  preview: "#234955"
 typography:
   display:
     fontFamily: "'Bricolage Grotesque', sans-serif"
@@ -95,7 +97,7 @@ components:
 
 The owner's original Framer portfolio is the visual authority. This document records the implemented identity: a dark teal ground, warm cream typography and panels, coral actions, illustrated developer portrait, connected plant forms, surfing chicken, and wave close. Preserve its warm, curious, nature-led character.
 
-Large headings and generous section spacing sit beside direct project descriptions. The cream About section changes the page's tone without introducing a second visual language. The local illustrations, original project screenshots, and wave assets carry the personality.
+Large headings and generous section spacing sit beside direct project descriptions. The About section sits between two wave borders on teal at night and cream in daylight. The local illustrations, original project screenshots, and wave assets carry the personality.
 
 **Key Characteristics:**
 
@@ -107,7 +109,7 @@ Large headings and generous section spacing sit beside direct project descriptio
 
 ## Colors
 
-The shared palette combines deep teal surfaces, warm cream, coral, and muted green tones. Frontmatter values mirror the custom properties in `app/globals.css`.
+The header switches between the default moonlit night and a light coastal sunset. Both use the same coral actions and printed illustrations. `app/theme.css` defines each palette, with shared artwork colors in `app/globals.css` and `app/island.css`.
 
 ### Primary
 
@@ -115,14 +117,14 @@ The shared palette combines deep teal surfaces, warm cream, coral, and muted gre
 
 ### Neutral
 
-- **Deep Teal — ground:** page background, input background, and dark text on cream or coral.
-- **Warm Cream — cream:** primary text, developer-card frame, About background, and cream project frame.
+- **Deep teal** is the ink on cream and coral and the text color in light mode.
+- **Warm cream** frames the developer and project artwork and carries into the About section in light mode.
 - **Soft Green — muted:** secondary copy and field placeholders.
 - **Raised Teal — surface:** Contact background.
 - **Foliage Green — foliage:** field and secondary-control borders, scrollbar, and garden fallback leaves.
 - **Preview Teal — preview:** project surfaces and résumé hover fill.
 
-The primary hover fill (`#f5a38d`), surf background (`#173b40`), music-control fill (`#20474a`), and error text (`#ffd2bc`) are component-specific literals, not additional shared scales.
+Use `--text`, `--muted`, `--highlight` and `--honey` for readable text in both modes. Preserve the coral, green and gold on the vinyl and wave illustrations.
 
 ## Typography
 
@@ -159,7 +161,7 @@ The green, gold and coral line at the top tracks page scroll where CSS scroll ti
 
 ### Island motion
 
-The sunset combines four seamless SVG waves, a striped sun, drifting gulls, shimmering reflections and swaying palm crowns. Moving water follows the edges of About and closes the footer. The vinyl label, hand-drawn underline and musical notes use coral, gold (#f6bd5a) and green (#66bc87). The visual accents follow a 0.8-second beat with emphasis between beats. Motion runs automatically while visible and respects the visitor’s reduced motion preference. The music control expands inline and leaves audio under the visitor’s control.
+Four moving SVG waves sit below the moon or the striped sun. At night, stars and a broken path of light follow the moon. The sunset brings back the gulls and warm reflections. Moving water follows the edges of About and closes the footer. The vinyl label, hand-drawn underline and musical notes use coral, gold (#f6bd5a) and green (#66bc87). The visual accents follow a 0.8-second beat with emphasis between beats. Motion runs automatically while visible and respects the visitor’s reduced motion preference. The music control expands inline and leaves audio under the visitor’s control.
 
 ## Shapes
 

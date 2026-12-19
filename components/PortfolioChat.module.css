@@ -40,16 +40,16 @@
 .dialog {
   position: fixed;
   inset: auto max(var(--edge), env(safe-area-inset-right)) calc(var(--bottom) + var(--keyboard, 0px) + var(--size) + var(--gap)) auto;
-  background: var(--cream);
-  color: var(--ground);
-  color-scheme: light;
+  background: var(--page);
+  color: var(--text);
+  color-scheme: inherit;
   width: min(430px, 100vw - 2 * var(--edge));
   max-width: none;
   max-height: none;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  border: 2px solid var(--ground);
+  border: 2px solid var(--foliage);
   box-shadow: 0 12px 40px #061c1f40;
   transform-origin: bottom right;
 }
@@ -69,20 +69,21 @@
   align-items: center;
   padding: 10px var(--pad) 24px;
   background: var(--surface);
-  color: var(--cream);
+  color: var(--text);
 }
+.heading :global(.shore) { color: var(--page); }
 .heading h2 { font-size: 26px; }
 .heading h2 span { font: 600 14px/1.4 Manrope, sans-serif; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
 .heading button { margin-left: auto; margin-right: -10px; width: 44px; height: 44px; }
-.heading button:hover { color: var(--coral); }
+.heading button:hover { color: var(--highlight); }
 .conversation {
   overflow-y: auto;
   overflow-wrap: anywhere;
-  scrollbar-color: var(--foliage) var(--cream);
+  scrollbar-color: var(--foliage) var(--page);
   overscroll-behavior: contain;
   padding: var(--pad);
 }
-.conversation :focus-visible { outline-color: var(--ground); outline-offset: 2px; }
+.conversation :focus-visible { outline-color: var(--text); outline-offset: 2px; }
 .welcome { display: flex; gap: 18px; align-items: center; font-size: 16px; line-height: 1.55; font-weight: 500; }
 .welcome strong { display: block; margin-bottom: 6px; font: 700 25px/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -.025em; }
 .welcome .wavv { width: 32%; flex: none; animation: catchWave .85s cubic-bezier(.16,1,.3,1); }
@@ -100,7 +101,7 @@
 .thinking i:nth-child(3) { background: #c8523c; animation-delay: -.5s; }
 @keyframes sound { to { transform: scaleY(2); } }
 .turn { margin-top: 24px; }
-.question { margin: 0 0 16px auto; background: var(--surface); color: var(--cream); width: fit-content; max-width: 90%; padding: 10px 16px; }
+.question { margin: 0 0 16px auto; background: var(--surface); color: var(--text); width: fit-content; max-width: 90%; padding: 10px 16px; }
 .answer { animation: openChat .24s ease-out; }
 .answer a { display: inline-block; margin-top: 8px; font-weight: 700; }
 .answer .preview, .answer .compare {
@@ -110,7 +111,7 @@
   width: 100%;
   margin-top: 12px;
   padding: 10px;
-  background: #102f320d;
+  background: var(--surface);
   text-align: left;
   line-height: 1.4;
 }
@@ -120,7 +121,7 @@
 .compare strong { display: block; font-size: 17px; }
 .compare span { font-size: 14px; }
 .compare span:last-child { margin-left: auto; font-size: 19px; }
-.answer :is(.preview, .compare):hover { background: #102f321a; }
+.answer :is(.preview, .compare):hover { background: var(--preview); }
 .suggestions { margin-top: 24px; }
 .suggestions button {
   width: 100%;
@@ -131,12 +132,12 @@
   padding-block: 8px;
   text-align: left;
   font-weight: 600;
-  border-top: 1px solid #102f3240;
+  border-top: 1px solid var(--preview);
 }
-.suggestions button:last-child { border-bottom: 1px solid #102f3240; }
+.suggestions button:last-child { border-bottom: 1px solid var(--preview); }
 .suggestions span { font-size: 22px; line-height: 1; transition: translate .2s; }
 .suggestions button:is(:hover, :focus-visible) span { translate: 4px 0; }
-.composer { padding: 20px var(--pad) 12px; background: var(--surface); color: var(--cream); }
+.composer { padding: 20px var(--pad) 12px; background: var(--surface); color: var(--text); }
 .composer > div { display: flex; align-items: center; justify-content: space-between; }
 .composer input:focus-visible { outline-offset: -3px; }
 .composer button[type=submit] { background: var(--coral); color: var(--ground); width: 50px; height: 50px; flex: none; }

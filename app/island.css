@@ -61,7 +61,7 @@ nav a::after, .text-action::after, .tool-picks button[aria-pressed=true] span::a
 @keyframes sun-rise { from { transform: translateY(88px); } }
 .gulls { animation: glide 12.8s ease-in-out infinite alternate; }
 @keyframes glide { from { transform: translate(-10px, 4px); } to { transform: translate(28px, -12px); } }
-.island { height: 76%; bottom: 24%; right: -1px; color: #27645c; z-index: 2; }
+.island { height: 76%; bottom: 24%; right: -1px; color: var(--island); z-index: 2; }
 .palm-crown { animation: breeze 6.4s ease-in-out infinite alternate; }
 .island > g:nth-of-type(2) .palm-crown { animation-delay: -3s; }
 @keyframes breeze { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
@@ -119,10 +119,10 @@ nav a::after, .text-action::after, .tool-picks button[aria-pressed=true] span::a
   to { transform: translateY(-7px); opacity: 0; }
 }
 @media (scripting: none) { .wave-touch { display: none; } }
-.swell.far { z-index: 1; color: #43958c; --crest: #76be9d; }
-.swell.mid { z-index: 3; color: #2a7574; --crest: #81c6ad; animation-duration: 19.2s; animation-delay: -6s; animation-direction: reverse; }
-.swell.near { z-index: 4; color: #1c5053; --crest: #44928b; animation-duration: 16s; animation-delay: -4s; }
-.swell.shore { z-index: 5; color: var(--ground); animation-duration: 12.8s; animation-direction: reverse; }
+.swell.far { z-index: 1; color: var(--wave-far); --crest: #76be9d; }
+.swell.mid { z-index: 3; color: var(--wave-middle); --crest: #81c6ad; animation-duration: 19.2s; animation-delay: -6s; animation-direction: reverse; }
+.swell.near { z-index: 4; color: var(--wave-near); --crest: #44928b; animation-duration: 16s; animation-delay: -4s; }
+.swell.shore { z-index: 5; color: var(--page); animation-duration: 12.8s; animation-direction: reverse; }
 @keyframes tide { to { transform: translateX(-50%); } }
 @supports (animation-timeline: view()) {
   .coast { view-timeline-name: --coast; }
@@ -145,10 +145,10 @@ nav a::after, .text-action::after, .tool-picks button[aria-pressed=true] span::a
 }
 .beach-top { bottom: calc(100% - 1px); }
 .beach-bottom { top: calc(100% - 1px); transform: rotate(180deg); }
-.beach .far { --crest: none; color: #204e50; }
-.beach .mid { --crest: none; color: #337672; }
-.beach .near { --crest: none; color: #66aa91; }
-.beach .shore { color: var(--cream); }
+.beach .far { --crest: none; color: var(--wave-near); }
+.beach .mid { --crest: none; color: var(--wave-middle); }
+.beach .near { --crest: none; color: var(--wave-far); }
+.beach .shore { color: var(--paper); }
 .beach-bottom .swell { animation-delay: -7s; }
 .work { padding-bottom: clamp(136px, 11vw, 176px); }
 .toolkit { padding-top: clamp(136px, 11vw, 176px); }
@@ -197,8 +197,8 @@ nav a::after, .text-action::after, .tool-picks button[aria-pressed=true] span::a
   transform: translateX(-4px) rotate(-6deg);
   animation: none;
 }
-.tool-rider .tool-stamp { background: var(--cream); }
-.tool-rider .tool-lettermark { width: auto; }
+.tool-rider .tool-stamp { background: var(--text); }
+.tool-rider .tool-lettermark { width: auto; color: var(--text); }
 @keyframes ride-swell {
   0%, 100% { transform: translateY(4px) rotate(-5deg); }
   48% { transform: translateY(-5px) rotate(5deg); }
@@ -234,9 +234,9 @@ nav a::after, .text-action::after, .tool-picks button[aria-pressed=true] span::a
 .footer { padding-bottom: 118px; }
 .footer .tides { inset: auto 0 0; height: 106px; }
 .footer .swell { --crest: none; }
-.footer .far { color: #2e6865; }
-.footer .mid { color: #235355; }
-.footer .near { color: #193f43; }
+.footer .far { color: var(--wave-far); }
+.footer .mid { color: var(--wave-middle); }
+.footer .near { color: var(--wave-near); }
 
 .vinyl { flex: none; }
 .music-toggle .vinyl { width: 54px; height: 54px; animation: spin-record 6.4s linear infinite; }

@@ -11,13 +11,14 @@ import { SurfScene } from "./SurfScene";
 import { SchoolLogo3D } from "./SchoolLogo3D";
 import { Wavv } from "./Wavv";
 import { SoundEffects } from "./SoundEffects";
+import { ThemeSwitch } from "./ThemeSwitch";
 import { GitHubActivity } from "./GitHubActivity";
 
 export function Header() {
   return <header id="top" className="site-header wrap">
     <a className="wordmark" href="#top" data-sound="hello"><Wavv />Ronan Antoque</a>
     <nav aria-label="Main navigation">{["Work", "About", "Toolkit", "Contact"].map(label => <a key={label} href={`#${label.toLowerCase()}`}>{label}</a>)}</nav>
-    <SoundEffects />
+    <div className="header-controls"><SoundEffects /><ThemeSwitch /></div>
   </header>;
 }
 
