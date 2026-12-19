@@ -6,7 +6,7 @@ Wavv, Ronan’s surfing chicken mascot and Python assistant, answers questions f
 
 The owner’s Framer portfolio is the authority for copy, assets, layout, colors, typography, section order, and destinations. This project preserves that identity in Next.js App Router, TypeScript, editable React components, and plain CSS.
 
-Keep the AI engineer. hero, tilted illustrated developer card, interactive neural garden, original surfing chicken, user-initiated Spotify player, Work, About, Toolkit, Contact, and wave footer. Selected work contains SecureVault, GarantiyAid, and CampusMart. GarantiyAid includes UI/UX design, frontend, and mobile development roles. The owner requested simpler hero copy and removal of Dragon Grove on December 7, 2026.
+Keep the AI engineer. hero, tilted illustrated developer card, interactive neural garden, original surfing chicken, user-initiated Spotify player, Work, About, Toolkit, Contact, and wave footer. Selected work contains SecureVault, GarantiyAid, CampusMart and NeuroCube. GarantiyAid includes UI/UX design, frontend, and mobile development roles. NeuroCube credits Ronan’s work on Kira’s voice interactions and hardware assembly with Team WaschMachine at the University of Cebu. The owner requested simpler hero copy and removal of Dragon Grove on December 7, 2026.
 
 All original visual assets and the résumé are local. Music uses the official Spotify embed; do not copy commercial audio files. Preserve keyboard navigation and reduced motion.
 

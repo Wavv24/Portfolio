@@ -12,6 +12,8 @@ npm run dev
 
 Production: `npm run build` then `npm start`. Edit sections in `components/Portfolio.tsx`, the interactive toolkit and its tool descriptions in `components/Toolkit.tsx`, projects in `lib/projects.ts`, and styles in `app/globals.css`. Original images, fonts, and résumé are in `public/`; no Framer runtime is required.
 
+Share the NeuroCube project at [/#neurocube](https://ronan-antoque-portfolio.vercel.app/#neurocube). The artwork is in `public/images/neurocube.png`. Its `story` in `lib/projects.ts` contains the team credits, features and lessons. Add a demo or source URL to the project's `links` array when one is available.
+
 ## Ask Wavv
 
 Select **Ask Wavv** at the bottom right of any section to meet Wavv. Use the down arrow, Escape or a click outside the chat to minimize it. Reopening restores the conversation and any unsent draft. Try “Show me his Oracle badge” followed by “What did he learn?” or “Compare SecureVault and CampusMart”. Edit the intro, education and Oracle credential in `lib/profile.ts`, project information in `lib/projects.ts`, and written answers, examples and suggestions in `lib/chat-answers.ts`.

@@ -33,20 +33,21 @@ const projectExamples: Record<string, string[]> = {
   SecureVault: ["password manager", "password vault", "web encryption", "browser security", "independent project", "web crypto"],
   GarantiyAid: ["capstone", "capstone project", "team capstone", "mobile app", "assistance schedules", "QR pass", "React Native", "beneficiaries", "mobile development", "aid app"],
   CampusMart: ["campus marketplace", "student marketplace", "campus pickup", "stalls", "campus store", "student shopping"],
+  NeuroCube: ["Kira", "Neuro Cube", "AI voice assistant", "ESP32", "embedded systems", "IoT", "smart lighting", "Team WaschMachine", "AI project"],
 };
 
 export const projectTopics: Topic[] = projects.map((project, index) => ({
   examples: [project.name, ...(projectExamples[project.name] ?? [])],
   text: `${project.name} is ${project.description[0].toLowerCase()}${project.description.slice(1)}`,
-  link: { label: `View ${project.name}`, href: `#project-${index}-title` },
+  link: { label: `View ${project.name}`, href: `#${project.name.toLowerCase()}` },
   visual: index,
-  suggestions: ["What was his role?", "What tools did he use?", "Where’s the code?"],
+  suggestions: ["What was his role?", "What tools did he use?", project.story ? "What did he learn?" : "Where’s the code?"],
 }));
 
 export const topics = {
   tour: {
     examples: [tourQuestion, "quick tour", "overview", "highlights", "quick rundown", "pitch", "summary", "why hire him"],
-    text: "Ronan builds web and mobile apps in Cebu. He built a password manager on his own and helped design a mobile app for aid recipients. Now he’s studying IT at the University of Cebu and working toward a career in AI and automation. He’s also earned an Oracle certification in agentic AI.",
+    text: "Ronan studies IT at the University of Cebu and is working toward a career in AI and automation. He built a password manager, helped design a mobile app for aid recipients and worked on Kira, the voice assistant inside NeuroCube. He’s also earned an Oracle certification in agentic AI.",
     link: work,
     suggestions: ["Compare his projects", badgeQuestion, "Is he open to internships?"],
   },
@@ -100,7 +101,7 @@ export const topics = {
   },
   projects: {
     examples: [starters[0], "work", "what has he built", "apps", "built", "build", "project", "projects", "experience", "what has he worked on", "software projects", "what has he made", "project list", "examples of his work"],
-    text: "Ronan built SecureVault, a personal password manager. He also worked on GarantiyAid, a mobile app for aid recipients, and CampusMart, a campus marketplace. Which one interests you?",
+    text: "Ronan built SecureVault, a password manager. He also worked on GarantiyAid for aid recipients, CampusMart for campus shopping and NeuroCube, an ESP32 device powered by Kira, an AI voice assistant. Which one interests you?",
     link: work,
     suggestions: projects.map(project => project.name),
   },
@@ -150,7 +151,7 @@ export const topics = {
   },
   code: {
     examples: ["GitHub", "source code", "repositories", "repo", "github username", "where is the code"],
-    text: "Ronan shares his code on GitHub as NnaroTaruo. Each of his three featured projects has a source link.",
+    text: "Ronan shares his code on GitHub as NnaroTaruo. You can find source links for SecureVault, GarantiyAid and CampusMart in Selected work.",
     link: { label: "Visit GitHub", href: "https://github.com/NnaroTaruo" },
   },
   resume: {

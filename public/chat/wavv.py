@@ -23,6 +23,7 @@ NAMES = []
 def clean(text):
     text = re.sub("[^a-z0-9]+", " ", text.lower().replace("é", "e")).strip()
     for alias, name in (("secure vault", "securevault"), ("campus mart", "campusmart"),
+                        ("neuro cube", "neurocube"),
                         ("garantiy aid", "garantiyaid"), ("garanty aid", "garantiyaid"),
                         ("garanti aid", "garantiyaid"), ("guarantiy aid", "garantiyaid")):
         text = text.replace(alias, name)
@@ -88,7 +89,15 @@ def project_answer(index, facet):
     project = PROJECTS[index]
     reply = TOPICS[NAMES[index]].copy()
     name = project["name"]
-    if facet == "tools":
+    if name == "NeuroCube" and facet in ("role", "details"):
+        story = project["story"]
+        reply["text"] = ("Ronan was the " + project["role"] + " on " + story["team"] +
+                         " for their " + story["type"] + " at the " + story["institution"] +
+                         ". He worked on Kira’s voice interactions and response processing and helped assemble the device.")
+    elif name == "NeuroCube" and facet == "lessons":
+        reply["text"] = ("Ronan learned to connect AI to embedded hardware, use speech recognition and voice synthesis, "
+                         "and turn spoken commands into physical actions. He also learned to work across hardware and software roles.")
+    elif facet == "tools":
         reply["text"] = name + " uses " + project["tools"].replace(" · ", ", ") + "."
     elif facet == "role":
         role = project.get("role")
@@ -97,8 +106,12 @@ def project_answer(index, facet):
         else:
             reply["text"] = "Ronan hasn’t listed a specific role for " + name + ". " + project["detail"]
     elif facet == "source":
-        reply["text"] = "Ronan shares the source for " + name + " on GitHub."
-        reply["link"] = next(link for link in project["links"] if link["label"] == "Source code")
+        source = next((link for link in project["links"] if link["label"] == "Source code"), None)
+        if source:
+            reply["text"] = "Ronan shares the source for " + name + " on GitHub."
+            reply["link"] = source
+        else:
+            reply["text"] = "Ronan hasn’t listed a source link for " + name + ". You can read about the project here."
     elif facet == "details":
         reply["text"] = project["detail"]
     if facet:
@@ -127,6 +140,8 @@ def respond(question, context):
     if words & {"graduate", "graduating", "graduation"}:
         return TOPICS["college"], "college"
 
+    if words & {"kira", "esp32", "waschmachine"} or "voice assistant" in q:
+        words.add("neurocube")
     named = [i for i, name in enumerate(NAMES) if name in words]
     compare = words & {"compare", "comparison", "versus", "vs", "differences"}
     if len(named) > 1 or (compare and (named or "projects" in words or previous in NAMES or previous == "projects")):
@@ -134,7 +149,7 @@ def respond(question, context):
             named.insert(0, NAMES.index(previous))
         if len(named) < 2:
             named = list(range(len(PROJECTS)))
-        return {"text": "Here’s what each app does and two tools behind it. Pick one for a closer look.",
+        return {"text": "Here’s what each project does and two tools behind it. Pick one for a closer look.",
                 "comparison": named, "suggestions": []}, "projects"
 
     cert = words & {"certification", "certifications", "certificate", "certificates", "certified",
@@ -169,9 +184,14 @@ def respond(question, context):
         focus = "source"
     elif words & {"stack", "technologies", "tech", "framework", "tools", "language", "languages", "used", "use"}:
         focus = "tools"
-    elif (words & {"role", "roles", "contribute", "contribution", "responsible", "responsibilities", "part"}
+    elif (words & {"role", "roles", "contribute", "contributed", "contribution", "contributions", "responsible", "responsibilities", "part"}
           or "do on" in q or "do in" in q):
         focus = "role"
+    elif "neurocube" in words or (not named and previous == "neurocube" and "capstone" not in words):
+        if words & {"learn", "learned", "lessons"}:
+            focus = "lessons"
+        elif words & {"team", "built", "made", "waschmachine"} or q in ("tell me more", "more", "go on", "details", "what else"):
+            focus = "details"
     elif q in ("tell me more", "more", "go on", "details", "what else"):
         focus = "details"
     if not named and "capstone" in words:

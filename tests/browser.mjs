@@ -147,7 +147,7 @@ try {
     await ask("What was his role?", /frontend & mobile developer/);
     await ask("Which tools did he use?", /React Native, Expo/);
     await ask("What about SecureVault?", /SecureVault uses PHP, MySQL/);
-    await ask("Compare SecureVault and CampusMart", /what each app does/);
+    await ask("Compare SecureVault and CampusMart", /what each project does/);
     const comparison = history.locator(":scope > div").last();
     check(`${width}px: comparison shows only the two requested apps with previews`,
       await comparison.getByRole("button").count() === 2 && await comparison.locator("img").count() === 2 &&
@@ -155,6 +155,18 @@ try {
     await comparison.getByRole("button", { name: /CampusMart/ }).click();
     await history.getByText(/CampusMart is a campus marketplace/).waitFor({ timeout: 4000 });
     check(`${width}px: select a project for more details`);
+    await ask("What can Kira do?", /NeuroCube is an ESP32-powered device/);
+    check(`${width}px: Wavv links to the voice assistant project`,
+      await history.getByRole("link", { name: "View NeuroCube" }).getAttribute("href") === "#neurocube");
+    await ask("What was his role?", /AI Developer & Hardware Contributor on Team WaschMachine/);
+    await ask("What did he learn?", /speech recognition and voice synthesis/);
+    await ask("Where’s the code?", /hasn’t listed a source link for NeuroCube/);
+    await ask("What tools did he use on Neuro Cube?", /ESP32, Artificial Intelligence, IoT, Speech-to-Text/);
+    await ask("Where is the SecureVault source?", /shares the source for SecureVault on GitHub/);
+    await ask("Compare his projects", /what each project does/);
+    check(`${width}px: comparison includes NeuroCube alongside the three apps`,
+      await comparison.getByRole("button").count() === 4 &&
+      await comparison.getByRole("button", { name: /NeuroCube/ }).count() === 1);
     await ask("What certification does Ronan hold?", /Agentic AI Certified Foundations Associate/);
     check(`${width}px: Wavv displays the official badge with the same verification link`,
       await history.getByRole("link", { name: "Verify on Oracle" }).getAttribute("href") === oracleUrl &&
@@ -177,6 +189,23 @@ try {
     await page.keyboard.press("Escape");
     await trigger.waitFor();
     check(`${width}px: Escape restores focus`, await trigger.evaluate(el => el === document.activeElement));
+    const cube = page.locator("#neurocube");
+    await cube.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await cube.locator("img").evaluate(img => img.decode());
+    await page.waitForTimeout(900);
+    check(`${width}px: NeuroCube shows the original square artwork and credits`,
+      await cube.getByRole("link", { name: "Open NeuroCube artwork" }).getAttribute("href") === "/images/neurocube.png" &&
+      await cube.locator("img").evaluate(img => img.naturalWidth > 0 && img.width === img.height) &&
+      await cube.evaluate(el => ["Kira AI Voice Assistant", "AI Developer & Hardware Contributor", "Team WaschMachine", "University of Cebu", "Embedded Systems Final Project"].every(s => el.innerText.includes(s))));
+    await cube.screenshot({ path: `${screenshotDirectory}/neurocube-${width}.png`, animations: "disabled" });
+    const summary = cube.locator("summary");
+    await summary.press("Enter");
+    check(`${width}px: keyboard expands all features and lessons without overflow`,
+      await cube.locator("details[open] dt").count() === 5 && await cube.locator("details[open] li").count() === 4 &&
+      await cube.evaluate(el => el.scrollWidth <= el.clientWidth));
+    await cube.locator("details").screenshot({ path: `${screenshotDirectory}/features-${width}.png`, animations: "disabled" });
+    await summary.press("Space");
+    check(`${width}px: keyboard collapses the project details`, await cube.locator("details[open]").count() === 0);
     const github = page.locator("#github");
     await github.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
     await page.waitForTimeout(1160);
@@ -217,7 +246,7 @@ try {
       nodes.length === 2 && nodes.every(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1)));
     check(`${width}px: credential dates are readable on separate or shared lines`, await credential.locator(".credential-dates span").evaluateAll(dates =>
       dates.every(el => el.getBoundingClientRect().height < parseFloat(getComputedStyle(el).lineHeight) * 1.5)));
-    check(`${width}px: three real projects`, await page.locator(".project h3").allTextContents().then(names => names.join(",") === "SecureVault,GarantiyAid,CampusMart"));
+    check(`${width}px: four featured projects`, await page.locator(".project h3").allTextContents().then(names => names.join(",") === "SecureVault,GarantiyAid,CampusMart,NeuroCube"));
     check(`${width}px: GarantiyAid includes mobile developer role`, await page.locator(".project").filter({ has: page.getByRole("heading", { name: "GarantiyAid", exact: true }) }).locator(".project-role").textContent().then(role => role.includes("mobile developer")));
     const toolkit = page.locator("#toolkit");
     check(`${width}px: all eight tools and five learning topics remain visible`, await toolkit.locator(".tool-picks button").count() === 8 && await toolkit.locator(".toolkit-learning li").count() === 5);
@@ -532,6 +561,11 @@ try {
   }));
   await reduced.locator(".project-image").first().scrollIntoViewIfNeeded();
   check("Reduced motion keeps project previews visible", await reduced.locator(".project-image img").first().evaluate(element => getComputedStyle(element).animationName === "none" && getComputedStyle(element).clipPath === "none"));
+  const stillCube = reduced.locator("#neurocube");
+  await stillCube.locator("summary").click();
+  check("Reduced motion keeps the NeuroCube waveform still and features accessible",
+    await stillCube.locator("dt").first().isVisible() &&
+    await stillCube.evaluate(el => el.getAnimations({ subtree: true }).length === 0));
   await reduced.locator("#toolkit").getByRole("button", { name: "MySQL", exact: true }).click();
   check("Reduced motion keeps toolkit selection functional without movement", await reduced.locator("#tool-note-title").textContent() === "MySQL" && await reduced.locator(".tool-note-sheet").evaluate(element => getComputedStyle(element).animationName === "none") && await reduced.locator(".tool-note").evaluate(element => getComputedStyle(element).animationName === "none"));
   const surf = reduced.locator(".surf-scene canvas");

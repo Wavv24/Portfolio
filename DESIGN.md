@@ -173,7 +173,7 @@ Coral primary actions pair dark text with generous padding and a minimum target 
 
 ### Cards / Containers
 
-The illustrated developer card is a cream frame with a caption, square corners, no shadow, and the desktop tilt. Project image frames use cream, coral, or preview teal according to the original project row. Selected work contains SecureVault, GarantiyAid, and CampusMart. Use their original screenshots and links.
+The illustrated developer card is a cream frame with a caption, square corners, no shadow, and the desktop tilt. Project image frames use cream, coral, or preview teal according to the original project row. Keep the original screenshots and links for SecureVault, GarantiyAid and CampusMart. NeuroCube follows with its square artwork, a waveform beside the title and an expandable section for features and lessons.
 
 ### Inputs / Fields
 

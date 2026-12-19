@@ -98,6 +98,10 @@ export function Shoreline() {
   );
 }
 
+export function Offbeat() {
+  return <span className="offbeat" aria-hidden="true">{Array.from({ length: 13 }, (_, i) => <i key={i} />)}</span>;
+}
+
 export function Rhythm() {
   return (
     <svg className="rhythm" width="160" height="18" viewBox="0 0 160 18" aria-hidden="true" fill="none" strokeWidth="3" strokeLinecap="round">

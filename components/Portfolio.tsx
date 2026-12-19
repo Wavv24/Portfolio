@@ -4,7 +4,7 @@ import { projects } from "@/lib/projects";
 import { ContactForm } from "./ContactForm";
 import { AboutRecord, SoundWave } from "./AboutRecord";
 import { Icon } from "./Icon";
-import { Notes, Rhythm, Tides } from "./Island";
+import { Notes, Offbeat, Rhythm, Tides } from "./Island";
 import { MusicControl } from "./MusicControl";
 import { NeuralGarden } from "./NeuralGarden";
 import { SurfScene } from "./SurfScene";
@@ -35,11 +35,67 @@ export function Curiosity() {
   return <section className="curiosity wrap" id="garden" aria-labelledby="garden-title"><div className="garden-row"><div data-scroll-reveal="copy"><h2 id="garden-title">Rooted in<br className="desktop-break" /> curiosity.</h2><p className="muted">A living sketch of curiosity where organic forms meet connected ideas.</p></div><NeuralGarden /></div><SurfScene /><MusicControl /></section>;
 }
 
+type Project = (typeof projects)[number];
+
+function ProjectStory({ story }: { story: NonNullable<Project["story"]> }) {
+  return (
+    <details className="project-story">
+      <summary>Features &amp; what I learned</summary>
+      <div className="story-columns">
+        <div>
+          <h4>Key features</h4>
+          <dl>{story.features.map(feature => (
+            <div key={feature.name}><dt>{feature.name}</dt><dd>{feature.text}</dd></div>
+          ))}</dl>
+        </div>
+        <div>
+          <h4>Our goal</h4>
+          <p>{story.overview}</p>
+          <h4>What I learned</h4>
+          <ul>{story.lessons.map(lesson => <li key={lesson}>{lesson}</li>)}</ul>
+        </div>
+      </div>
+    </details>
+  );
+}
+
+function ProjectRow({ project, index }: { project: Project; index: number }) {
+  const { name, story } = project;
+  return (
+    <article className={`project project-${index}`} id={name.toLowerCase()} aria-labelledby={`project-${index}-title`} data-ambient={story ? "" : undefined}>
+      <a className="project-image" href={project.image} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name} ${story ? "artwork" : "screenshot"}`}>
+        <Image src={project.image} width={project.width} height={project.height} alt={project.alt} loading="lazy" data-scroll-reveal="preview" sizes="(max-width: 767px) calc(100vw - 72px), 536px" />
+      </a>
+      <div className="project-copy">
+        <h3 id={`project-${index}-title`}>{name}{story && <Offbeat />}</h3>
+        {story && <p className="project-subtitle">{project.purpose}</p>}
+        <p className="project-description">{project.description}</p>
+        {project.role && <p className="project-role">{project.role}</p>}
+        {story && <p>{story.team} · {story.institution}<br />{story.type}</p>}
+        <p className="muted project-detail">{project.detail}</p>
+        <p className="project-tools muted">{project.tools.split(" · ").map((tool, i, tools) => (
+          <span key={tool}>{tool}{i < tools.length - 1 && " · "}</span>
+        ))}</p>
+        {project.links.length > 0 && <div className="project-links">
+          {project.links.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>)}
+        </div>}
+      </div>
+      {story && <ProjectStory story={story} />}
+    </article>
+  );
+}
+
 export function Work() {
-  return <section id="work" className="work wrap" aria-labelledby="work-title"><div className="section-intro" data-scroll-reveal="copy"><h2 id="work-title">Selected work</h2><p className="muted">Useful tools, thoughtful interfaces, and ideas worth exploring.</p></div><div className="projects">{projects.map((project, index) => <article className={`project project-${index}`} key={project.name} aria-labelledby={`project-${index}-title`}>
-    <a className="project-image" href={project.image} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} screenshot`}><Image src={project.image} width={project.width} height={project.height} alt={project.alt} loading="lazy" data-scroll-reveal="preview" sizes="(max-width: 767px) calc(100vw - 72px), 516px" /></a>
-    <div className="project-copy"><h3 id={`project-${index}-title`}>{project.name}</h3><p className="project-description">{project.description}</p>{project.role && <p className="project-role">{project.role}</p>}<p className="muted project-detail">{project.detail}</p><p className="project-tools muted">{project.tools}</p>{project.links.length > 0 && <div className="project-links">{project.links.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>)}</div>}</div>
-  </article>)}</div><GitHubActivity /></section>;
+  return (
+    <section id="work" className="work wrap" aria-labelledby="work-title">
+      <div className="section-intro" data-scroll-reveal="copy">
+        <h2 id="work-title">Selected work</h2>
+        <p className="muted">Useful tools, thoughtful interfaces, and ideas worth exploring.</p>
+      </div>
+      <div className="projects">{projects.map((project, index) => <ProjectRow key={project.name} project={project} index={index} />)}</div>
+      <GitHubActivity />
+    </section>
+  );
 }
 
 export function About() {

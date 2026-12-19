@@ -125,7 +125,7 @@ export function PortfolioChat() {
                           const project = projects[id];
                           return (
                             <button key={project.name} className={styles.compare} type="button" disabled={pending} onClick={() => ask(project.name)}>
-                              <Image src={project.image} width={100} height={56} sizes="84px" alt="" />
+                              <Image src={project.image} width={project.width} height={project.height} sizes="84px" alt="" />
                               <span>
                                 <strong>{project.name}</strong>
                                 {project.purpose}<br />
@@ -143,7 +143,7 @@ export function PortfolioChat() {
                           onClick={() => { if (link.href.startsWith("#")) dialog.current?.hidePopover(); }}
                         >
                           {visual === "badge" && <span className={styles.badge}><Image src={profile.credential.image} width={552} height={276} unoptimized alt="" /></span>}
-                          {preview && <Image src={preview.image} width={100} height={56} sizes="100px" alt="" />}
+                          {preview && <Image src={preview.image} width={preview.width} height={preview.height} sizes="100px" alt="" />}
                           <span>{link.label}<span aria-hidden="true"> ↗</span></span>
                         </a>}
                       </div>

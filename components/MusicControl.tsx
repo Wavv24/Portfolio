@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Vinyl } from "./Island";
+import { Offbeat, Vinyl } from "./Island";
 
 export function MusicControl() {
   const [open, setOpen] = useState(false);
@@ -14,7 +14,7 @@ export function MusicControl() {
     <button type="button" className="music-toggle" aria-label="Music / Counterfeit Love" aria-expanded={open} aria-controls="music-panel" onClick={toggle}>
       <Vinyl />
       <span>Counterfeit Love<small>Rebelution</small></span>
-      <span className="offbeat" aria-hidden="true">{Array.from({ length: 13 }, (_, i) => <i key={i} />)}</span>
+      <Offbeat />
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" className={open ? "chevron open" : "chevron"}><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
     </button>
     {open && <div id="music-panel" className="music-panel">
