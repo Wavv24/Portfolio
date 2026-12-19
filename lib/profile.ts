@@ -3,7 +3,7 @@ export const profile = {
   intro: "I’m Ronan Antoque, an aspiring AI and automation engineer from Cebu. I build secure web and mobile apps.",
   university: "University of Cebu",
   degree: "BS in Information Technology",
-  seniorHigh: "Consolatrix College of Toledo City",
+  highSchool: "Consolatrix College of Toledo City",
   strand: "TVL strand",
   major: "ICT major",
   honors: "Top 3 honors",
@@ -18,3 +18,9 @@ export const profile = {
   email: "ronanantoque0@gmail.com",
   resume: "/ronan-antoque-resume.pdf",
 };
+
+export const schoolLogos = {
+  uc: { name: profile.university, src: "/images/university-of-cebu.jpg" },
+  cctc: { name: profile.highSchool, src: "/images/cctc.jpg" },
+};
+export type School = keyof typeof schoolLogos;

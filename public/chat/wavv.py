@@ -157,7 +157,7 @@ def respond(question, context):
         return TOPICS["assistant"], ""
     if words & {"portfolio", "site", "website"} and words & {"built", "made", "stack", "tools", "tech", "powers", "build", "works"}:
         return TOPICS["portfolio"], "portfolio"
-    if words & {"highschool", "consolatrix", "shs", "tvl", "ict", "strand", "honors"} or "high school" in q or "senior high" in q:
+    if words & {"highschool", "consolatrix", "cctc", "jhs", "shs", "tvl", "ict", "strand", "honors"} or "high school" in q or "senior high" in q or "junior high" in q:
         return TOPICS["highSchool"], "highSchool"
     if q in ("tell me more", "more", "go on", "what else") and previous not in NAMES:
         key = {"availability": "contact", "projects": "projects", "skills": "projects",

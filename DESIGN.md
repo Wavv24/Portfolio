@@ -191,7 +191,7 @@ The coral Ask Wavv button floats at the bottom right. It opens a keyboard-access
 
 Wavv is a small surfing chicken with green and gold headphones. The mascot rides a coral board, waves a wing and nods to the beat. The assistant greets visitors with “Kumusta!” and offers a tour, the Oracle badge, projects and education. Project comparisons have selectable previews. Badge answers link directly to Oracle.
 
-The cream About section pairs the biography with an illustrated Cebu record sleeve. The disc slides out as the sleeve comes into view. A three-color wave leads to the two schools, the interactive University of Cebu emblem and a gently swinging ICT medal. The Oracle credential appears on a dark concert ticket with the official badge, issue and expiration dates and verification link. The ticket stub moves below the credential on narrow screens.
+The cream About section pairs the biography with an illustrated Cebu record sleeve. The disc slides out as the sleeve comes into view. A three-color wave leads to two interactive school emblems. University of Cebu has a gold rim. Consolatrix College of Toledo City has a silver rim and a red edge stripe around its blue side. Both reveal their initials when turned over. The Oracle credential appears on a dark concert ticket with the official badge, issue and expiration dates and verification link. The ticket stub moves below the credential on narrow screens.
 
 ### Garden, surf, and music
 

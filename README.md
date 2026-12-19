@@ -82,6 +82,8 @@ The About artwork in `components/AboutRecord.tsx` and `app/about.css` pairs a sp
 
 In “My kit. Still growing.” the eight tool logos ride surfboards above the tool picker. The buttons stay still for easy selection by keyboard, mouse or touch. Choosing one updates the cream card, description and relevant link. Screen readers announce the updated card. All eight tools and five learning topics remain available with reduced motion.
 
-The portfolio uses Next.js App Router, React, TypeScript, plain CSS, MicroPython and WebAssembly (Wavv), Three.js/WebGL (garden and UC emblem), Canvas 2D (surfing chicken), Formspree (contact), Spotify embed (music), and Vercel (hosting). Playwright checks responsive layouts, chat follow-ups and fallback behavior, keyboard interactions, motion preferences, links, and intercepted contact form states.
+The UC and CCTC seals share `components/SchoolLogo3D.tsx` and `components/school-logo-scene.ts`. Drag either seal or use the arrow keys to turn it. Double-click or press Home to reset. The original school images, including `public/images/cctc.jpg`, stay visible until 3D rendering is ready or if WebGL is unavailable.
+
+The portfolio uses Next.js App Router, React, TypeScript, plain CSS, MicroPython and WebAssembly (Wavv), Three.js/WebGL (garden and school emblems), Canvas 2D (surfing chicken), Formspree (contact), Spotify embed (music), and Vercel (hosting). Playwright checks responsive layouts, chat follow-ups and fallback behavior, keyboard interactions, motion preferences, links, and intercepted contact form states.
 
 The garden supports drag, arrow keys, and Home to reset. Reduced motion stops automatic illustration motion. “Counterfeit Love” by Rebelution uses Spotify’s official player, loaded after **Play**; no audio file is copied or hosted. Playback depends on Spotify availability. Closing the panel removes the player. Font licenses are in `public/fonts/licenses/`.

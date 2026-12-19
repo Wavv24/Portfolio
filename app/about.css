@@ -41,6 +41,8 @@
   letter-spacing: -.045em;
 }
 .record-pocket {
+  /* Keep the spinning SVG's transparent corners inside the circular record. */
+  overflow: clip;
   width: 64%;
   position: absolute;
   top: 2%;
@@ -76,17 +78,17 @@
 .school small { display: inline-block; margin-top: 4px; font-size: 15px; font-weight: 700; color: #186350; }
 .education.scroll-arrival .school { animation: track-in .62s ease-out backwards; }
 .education.scroll-arrival .school:last-child { animation-delay: .14s; }
-.honors-medal, .uc-logo-3d { width: var(--seal, 116px); height: var(--seal, 116px); flex: none; }
-.honors-medal { padding: 5px; transform: rotate(6deg); transform-origin: 50% 30%; animation: swing 4.8s ease-in-out infinite; }
-.honors-medal text { font: 700 24px 'Bricolage Grotesque', sans-serif; }
-.uc-logo-3d { position: relative; border-radius: 50%; touch-action: pan-y; cursor: grab; }
-.uc-logo-3d:active { cursor: grabbing; }
-.uc-logo-canvas { position: absolute; inset: 0; }
-.uc-logo-canvas canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
-.education img { width: 84%; height: 84%; margin: 8%; object-fit: cover; border-radius: 50%; }
+.school-logo { position: relative; width: var(--seal, 116px); aspect-ratio: 1; flex: none; border-radius: 50%; }
+.school-logo[tabindex="0"] { touch-action: pan-y; cursor: grab; }
+.school-logo[tabindex="0"]:active { cursor: grabbing; }
+.school-logo:focus-visible { outline-color: var(--ground); outline-offset: 1px; }
+.school-logo-canvas { position: absolute; inset: 0; }
+.school-logo-canvas canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.school-logo-print { position: absolute; inset: 8%; overflow: hidden; border-radius: 50%; }
+.school-logo-print img { width: 100%; height: 100%; object-fit: cover; }
+.school-logo[data-school="cctc"] img { transform: scale(1.28); }
 @keyframes drift-wave { to { transform: translateX(calc(-100% / 12)); } }
 @keyframes track-in { from { opacity: .5; transform: translateY(20px); } }
-@keyframes swing { 50% { transform: rotate(-5deg) translateY(-3px); } }
 
 /* Ticket notches are made out of the paper colour, outside the link. */
 .credential {

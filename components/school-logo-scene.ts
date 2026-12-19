@@ -1,6 +1,6 @@
 import * as THREE from "three";
+import { schoolLogos, type School } from "@/lib/profile";
 
-const REST_YAW = -0.24;
 const REST_PITCH = 0.09;
 
 function createStudioEnv(renderer: THREE.WebGLRenderer) {
@@ -32,7 +32,7 @@ function createStudioEnv(renderer: THREE.WebGLRenderer) {
   return target;
 }
 
-function createFrontTexture(image: HTMLImageElement, maxAniso: number) {
+function createFrontTexture(image: HTMLImageElement, maxAniso: number, school: School) {
   const size = 1024;
   const canvas = document.createElement("canvas");
   canvas.width = size;
@@ -45,12 +45,17 @@ function createFrontTexture(image: HTMLImageElement, maxAniso: number) {
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, size, size);
 
-  // Frame the 2000x1778 source cleanly around the UC emblem with balanced margin inside the gold bezel.
-  const crop = Math.min(image.naturalWidth, image.naturalHeight) * 0.84;
+  // The CCTC seal spans 1600 of the 2048 source pixels. Only the circular
+  // face samples the texture, so the blue background stays outside the rim.
+  const crop = Math.min(image.naturalWidth, image.naturalHeight) * (school === "cctc" ? 1600 / 2048 : .84);
   const sx = (image.naturalWidth - crop) / 2;
-  const sy = (image.naturalHeight - crop) / 2 - crop * 0.01;
+  const sy = (image.naturalHeight - crop) / 2 - (school === "uc" ? crop * .01 : 0);
   ctx.drawImage(image, sx, sy, crop, crop, 0, 0, size, size);
+  if (school === "uc") finishUcFace(ctx, size);
+  return faceTexture(canvas, maxAniso);
+}
 
+function finishUcFace(ctx: CanvasRenderingContext2D, size: number) {
   const imgData = ctx.getImageData(0, 0, size, size);
   const data = imgData.data;
 
@@ -80,7 +85,9 @@ function createFrontTexture(image: HTMLImageElement, maxAniso: number) {
   ctx.beginPath();
   ctx.arc(size / 2, size / 2, size * 0.478, 0, Math.PI * 2);
   ctx.stroke();
+}
 
+function faceTexture(canvas: HTMLCanvasElement, maxAniso: number) {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = maxAniso;
@@ -90,7 +97,8 @@ function createFrontTexture(image: HTMLImageElement, maxAniso: number) {
   return tex;
 }
 
-function createBackTexture(maxAniso: number) {
+function createBackTexture(maxAniso: number, school: School) {
+  const cctc = school === "cctc";
   const size = 1024;
   const canvas = document.createElement("canvas");
   canvas.width = size;
@@ -98,12 +106,12 @@ function createBackTexture(maxAniso: number) {
   const ctx = canvas.getContext("2d")!;
 
   const bg = ctx.createRadialGradient(size * 0.36, size * 0.32, 60, size / 2, size / 2, size * 0.54);
-  bg.addColorStop(0, "#1564b0");
-  bg.addColorStop(1, "#073568");
+  bg.addColorStop(0, cctc ? "#39389c" : "#1564b0");
+  bg.addColorStop(1, cctc ? "#161448" : "#073568");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, size, size);
 
-  ctx.strokeStyle = "rgba(234, 198, 92, 0.28)";
+  ctx.strokeStyle = cctc ? "rgba(227,232,255,.65)" : "rgba(234, 198, 92, 0.28)";
   ctx.lineWidth = 5;
   ctx.beginPath();
   ctx.arc(size / 2, size / 2, 412, 0, Math.PI * 2);
@@ -112,17 +120,17 @@ function createBackTexture(maxAniso: number) {
   ctx.arc(size / 2, size / 2, 376, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = "#f5d36b";
+  ctx.fillStyle = cctc ? "#f0f4ff" : "#f5d36b";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = "700 330px Georgia, serif";
-  ctx.fillText("UC", size / 2, size * 0.44);
+  ctx.font = cctc ? "700 208px Georgia, serif" : "700 330px Georgia, serif";
+  ctx.fillText(school.toUpperCase(), size / 2, size * 0.44, 674);
 
   ctx.fillStyle = "#ffffff";
   ctx.font = "600 56px Manrope, sans-serif";
-  ctx.fillText("UNIVERSITY OF CEBU", size / 2, size * 0.65);
+  ctx.fillText(cctc ? "TOLEDO CITY, CEBU" : "UNIVERSITY OF CEBU", size / 2, size * 0.65, 610);
 
-  ctx.strokeStyle = "#29bdf5";
+  ctx.strokeStyle = cctc ? "#f05449" : "#29bdf5";
   ctx.lineWidth = 12;
   ctx.lineCap = "round";
   ctx.beginPath();
@@ -130,12 +138,7 @@ function createBackTexture(maxAniso: number) {
   ctx.quadraticCurveTo(size * 0.5, size * 0.695, size * 0.70, size * 0.735);
   ctx.stroke();
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = maxAniso;
-  tex.minFilter = THREE.LinearMipmapLinearFilter;
-  tex.magFilter = THREE.LinearFilter;
-  return tex;
+  return faceTexture(canvas, maxAniso);
 }
 
 function createShadowTexture() {
@@ -152,7 +155,7 @@ function createShadowTexture() {
   return new THREE.CanvasTexture(canvas);
 }
 
-export interface UcLogoController {
+export interface SchoolLogoController {
   hover(x: number, y: number): void;
   startDrag(): void;
   drag(dx: number, dy: number): void;
@@ -162,13 +165,15 @@ export interface UcLogoController {
   dispose(): void;
 }
 
-export async function createUcLogoScene(container: HTMLDivElement): Promise<UcLogoController> {
+export async function createSchoolLogoScene(container: HTMLDivElement, school: School): Promise<SchoolLogoController> {
+  const cctc = school === "cctc";
+  const restYaw = cctc ? 0.24 : -0.24;
   const image = await new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image();
     img.decoding = "async";
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error("Failed to load UC logo image"));
-    img.src = "/images/university-of-cebu.jpg";
+    img.onerror = () => reject(new Error(`Failed to load ${school} logo image`));
+    img.src = schoolLogos[school].src;
   });
 
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "default" });
@@ -208,7 +213,7 @@ export async function createUcLogoScene(container: HTMLDivElement): Promise<UcLo
   const medallion = new THREE.Group();
   scene.add(medallion);
 
-  // Sculpted beveled 3D medallion rim (metallic UC royal blue side band).
+  // The beveled side band gives both emblems depth as they turn.
   const profile = [
     new THREE.Vector2(0.001, -0.132),
     new THREE.Vector2(0.955, -0.132),
@@ -223,7 +228,7 @@ export async function createUcLogoScene(container: HTMLDivElement): Promise<UcLo
   const bodyGeo = trackGeo(new THREE.LatheGeometry(profile, 80));
   bodyGeo.rotateX(Math.PI / 2);
   const bodyMat = trackMat(new THREE.MeshPhysicalMaterial({
-    color: "#0b4f94",
+    color: cctc ? "#2c2988" : "#0b4f94",
     metalness: 0.44,
     roughness: 0.26,
     clearcoat: 0.8,
@@ -231,10 +236,10 @@ export async function createUcLogoScene(container: HTMLDivElement): Promise<UcLo
   }));
   medallion.add(new THREE.Mesh(bodyGeo, bodyMat));
 
-  // Brushed warm-gold chamfered bezel rings framing both faces.
+  // Silver for the braided CCTC border, gold for UC.
   const bezelGeo = trackGeo(new THREE.TorusGeometry(0.966, 0.038, 20, 80));
   const bezelMat = trackMat(new THREE.MeshStandardMaterial({
-    color: "#eac458",
+    color: cctc ? "#d9dfef" : "#eac458",
     metalness: 0.78,
     roughness: 0.22,
   }));
@@ -245,13 +250,14 @@ export async function createUcLogoScene(container: HTMLDivElement): Promise<UcLo
   backBezel.position.z = -0.112;
   medallion.add(backBezel);
 
-  // Crisp golden equator trim around the outer edge.
+  // Carry the red band on the CCTC seal around the edge.
   const equatorGeo = trackGeo(new THREE.TorusGeometry(1.028, 0.014, 12, 80));
-  medallion.add(new THREE.Mesh(equatorGeo, bezelMat));
+  const trim = cctc ? trackMat(new THREE.MeshStandardMaterial({ color: "#c9302c", metalness: .35, roughness: .28 })) : bezelMat;
+  medallion.add(new THREE.Mesh(equatorGeo, trim));
 
   // Razor-sharp HD front face: pure white enamel with subtle emissive lift so it never turns muddy gray.
   const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 16);
-  const frontTex = createFrontTexture(image, maxAniso);
+  const frontTex = createFrontTexture(image, maxAniso, school);
   textures.push(frontTex);
 
   const faceGeo = trackGeo(new THREE.CircleGeometry(0.944, 80));
@@ -269,8 +275,7 @@ export async function createUcLogoScene(container: HTMLDivElement): Promise<UcLo
   frontFace.position.z = 0.134;
   medallion.add(frontFace);
 
-  // Crisp 1024px royal-blue & gold reverse face when spun 180 degrees.
-  const backTex = createBackTexture(maxAniso);
+  const backTex = createBackTexture(maxAniso, school);
   textures.push(backTex);
 
   const backMat = trackMat(new THREE.MeshStandardMaterial({
@@ -298,11 +303,11 @@ export async function createUcLogoScene(container: HTMLDivElement): Promise<UcLo
   scene.add(shadow);
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let targetYaw = REST_YAW, targetPitch = REST_PITCH;
-  let currentYaw = REST_YAW, currentPitch = REST_PITCH;
+  let targetYaw = restYaw, targetPitch = REST_PITCH;
+  let currentYaw = restYaw, currentPitch = REST_PITCH;
   let hoverX = 0, hoverY = 0;
   let velYaw = 0, velPitch = 0;
-  let dragging = false, visible = false, frame = 0, lastTime = 0, elapsed = 0;
+  let dragging = false, visible = false, frame = 0, lastTime = 0, elapsed = cctc ? 2.2 : 0;
 
   const renderFrame = (floatOffset = 0, swayYaw = 0, swayPitch = 0) => {
     medallion.position.y = floatOffset;
@@ -360,6 +365,7 @@ export async function createUcLogoScene(container: HTMLDivElement): Promise<UcLo
   };
 
   const sync = () => {
+    if (reduced.matches) velYaw = velPitch = 0;
     if (document.hidden) { stopLoop(); return; }
     if (visible && !reduced.matches) {
       ensureLoop();
@@ -402,13 +408,13 @@ export async function createUcLogoScene(container: HTMLDivElement): Promise<UcLo
       dragging = true;
       velYaw = 0;
       velPitch = 0;
-      ensureLoop();
+      if (!reduced.matches) ensureLoop();
     },
     drag(dx: number, dy: number) {
       targetYaw += dx;
       targetPitch = Math.max(-0.95, Math.min(0.95, targetPitch + dy));
-      velYaw = dx * 28;
-      velPitch = dy * 18;
+      velYaw = reduced.matches ? 0 : dx * 28;
+      velPitch = reduced.matches ? 0 : dy * 18;
       if (reduced.matches) {
         currentYaw = targetYaw;
         currentPitch = targetPitch;
@@ -439,10 +445,10 @@ export async function createUcLogoScene(container: HTMLDivElement): Promise<UcLo
       velPitch = 0;
       hoverX = 0;
       hoverY = 0;
-      targetYaw = REST_YAW;
+      targetYaw = restYaw;
       targetPitch = REST_PITCH;
       if (reduced.matches) {
-        currentYaw = REST_YAW;
+        currentYaw = restYaw;
         currentPitch = REST_PITCH;
         renderFrame(0, 0, 0);
       } else {

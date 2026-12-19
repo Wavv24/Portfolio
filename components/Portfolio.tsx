@@ -8,7 +8,7 @@ import { Notes, Rhythm, Tides } from "./Island";
 import { MusicControl } from "./MusicControl";
 import { NeuralGarden } from "./NeuralGarden";
 import { SurfScene } from "./SurfScene";
-import { UcLogo3D } from "./UcLogo3D";
+import { SchoolLogo3D } from "./SchoolLogo3D";
 import { Wavv } from "./Wavv";
 import { SoundEffects } from "./SoundEffects";
 import { GitHubActivity } from "./GitHubActivity";
@@ -58,18 +58,12 @@ export function About() {
         <div className="education" id="education" role="group" aria-label="Education" data-ambient="" data-scroll-reveal="schools">
           <SoundWave />
           <div className="school">
-            <UcLogo3D />
+            <SchoolLogo3D school="uc" />
             <div><h3>{profile.university}</h3><p>{profile.degree}</p><small>In progress</small></div>
           </div>
           <div className="school">
-            <svg className="honors-medal" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round">
-              <path fill="var(--coral)" d="m34 54-13 35 15-5 8 11 8-35m14-6 13 35-15-5-8 11-8-35" />
-              <circle cx="50" cy="40" r="34" fill="currentColor" />
-              <circle cx="50" cy="40" r="28" stroke="var(--cream)" strokeWidth="1.5" />
-              <path fill="var(--coral)" stroke="none" d="m50 17 2 4 4 .5-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.5Z" />
-              <text x="50" y="51" textAnchor="middle" stroke="none" fill="var(--cream)">ICT</text>
-            </svg>
-            <div><h3>{profile.seniorHigh}</h3><p>Senior High School</p><p>{profile.strand} · {profile.major}</p><small>{profile.honors}</small></div>
+            <SchoolLogo3D school="cctc" />
+            <div><h3>{profile.highSchool}</h3><p>Junior &amp; Senior High School</p><p>{profile.strand} · {profile.major}</p><small>{profile.honors}</small></div>
           </div>
         </div>
         <article id="certification" className="credential" aria-labelledby="credential-title" data-scroll-reveal="ticket" data-ambient="">

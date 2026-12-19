@@ -2,34 +2,43 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import type { UcLogoController } from "./uc-logo-scene";
+import { schoolLogos, type School } from "@/lib/profile";
+import type { SchoolLogoController } from "./school-logo-scene";
 
-export function UcLogo3D() {
+export function SchoolLogo3D({ school }: { school: School }) {
+  const logo = schoolLogos[school];
   const container = useRef<HTMLDivElement>(null);
-  const scene = useRef<UcLogoController | null>(null);
+  const scene = useRef<SchoolLogoController | null>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    const host = container.current;
+    if (!host || !("IntersectionObserver" in window)) return;
     let cancelled = false;
-    import("./uc-logo-scene")
-      .then(({ createUcLogoScene }) => {
-        if (cancelled || !container.current) return null;
-        return createUcLogoScene(container.current);
-      })
-      .then(controller => {
-        if (!controller) return;
+    const observer = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting || cancelled) return;
+      observer.disconnect();
+      try {
+        const { createSchoolLogoScene } = await import("./school-logo-scene");
+        if (cancelled) return;
+        const controller = await createSchoolLogoScene(host, school);
         if (cancelled) { controller.dispose(); return; }
         scene.current = controller;
         setReady(true);
-      })
-      .catch(() => { if (!cancelled) setReady(false); });
+      } catch {
+        // The school seal remains visible without WebGL.
+        if (!cancelled) setReady(false);
+      }
+    }, { rootMargin: "480px" });
+    observer.observe(host);
     return () => {
       cancelled = true;
+      observer.disconnect();
       scene.current?.dispose();
       scene.current = null;
     };
-  }, []);
+  }, [school]);
 
   const handleMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (drag.current) {
@@ -53,12 +62,13 @@ export function UcLogo3D() {
 
   return (
     <div
-      className="uc-logo-3d"
+      className="school-logo"
+      data-school={school}
       role="group"
-      aria-label="Interactive 3D University of Cebu logo"
-      aria-describedby="uc-logo-help"
+      aria-label={ready ? `Interactive 3D ${logo.name} logo` : undefined}
+      aria-describedby={ready ? `${school}-logo-help` : undefined}
       tabIndex={ready ? 0 : -1}
-      aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home"
+      aria-keyshortcuts={ready ? "ArrowLeft ArrowRight ArrowUp ArrowDown Home" : undefined}
       onKeyDown={event => {
         const direction: Record<string, [number, number]> = {
           ArrowLeft: [-0.35, 0],
@@ -70,7 +80,7 @@ export function UcLogo3D() {
         if (event.key === "Home") { event.preventDefault(); scene.current?.reset(); }
       }}
       onPointerDown={event => {
-        if (!ready) return;
+        if (!ready || !event.isPrimary || event.button !== 0) return;
         drag.current = { x: event.clientX, y: event.clientY };
         event.currentTarget.setPointerCapture(event.pointerId);
         scene.current?.startDrag();
@@ -78,22 +88,20 @@ export function UcLogo3D() {
       onPointerMove={handleMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
+      onLostPointerCapture={endDrag}
       onPointerLeave={() => { if (!drag.current) scene.current?.hover(0, 0); }}
       onDoubleClick={() => scene.current?.reset()}
     >
-      <div className="uc-logo-canvas" ref={container} />
-      {!ready && (
-        <Image
-          src="/images/university-of-cebu.jpg"
-          width={122}
-          height={108}
-          alt="University of Cebu logo"
-          sizes="(max-width: 767px) 82px, 100px"
-        />
+      <div className="school-logo-canvas" ref={container} />
+      {ready ? (
+        <span id={`${school}-logo-help`} className="sr-only">
+          Drag to spin the emblem, or use the arrow keys. Double-click or press Home to reset.
+        </span>
+      ) : (
+        <span className="school-logo-print">
+          <Image src={logo.src} width={116} height={116} alt={`${logo.name} logo`} unoptimized />
+        </span>
       )}
-      <span id="uc-logo-help" className="sr-only">
-        Drag to spin the 3D University of Cebu emblem, or use the arrow keys. Double-click or press Home to reset.
-      </span>
     </div>
   );
 }

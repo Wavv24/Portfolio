@@ -17,7 +17,7 @@ const work = { label: "View selected work", href: "#work" };
 const toolkit = { label: "Explore his toolkit", href: "#toolkit" };
 const contact = { label: "Get in touch", href: "#contact" };
 const degree = `Ronan is pursuing a ${profile.degree} at the ${profile.university}.`;
-const school = `He attended ${profile.seniorHigh} for senior high school, where he took the ${profile.strand} with an ${profile.major} and earned ${profile.honors}.`;
+const school = `He attended ${profile.highSchool} (CCTC) for junior and senior high school. In senior high, he took the ${profile.strand} with an ${profile.major} and earned ${profile.honors}.`;
 const badge = profile.credential;
 const verification = { label: "Verify on Oracle", href: badge.href };
 export const badgeQuestion = "Show me his Oracle badge";
@@ -117,7 +117,7 @@ export const topics = {
     suggestions: ["What did he study in senior high?", "Which project was his capstone?"],
   },
   highSchool: {
-    examples: ["senior high school", "highschool", "shs", "ICT", "TVL", "strand", "Consolatrix", "Toledo", "honors", "top 3", "rank", "awards", "school achievements", "honours", "recognition", "high school", "what did he major in", "specialization"],
+    examples: ["junior high school", "senior high school", "highschool", "jhs", "shs", "CCTC", "ICT", "TVL", "strand", "Consolatrix", "Toledo", "honors", "top 3", "rank", "awards", "school achievements", "honours", "recognition", "high school", "what did he major in", "specialization"],
     text: school,
     link: studies,
     suggestions: ["What’s he studying now?", starters[0]],
