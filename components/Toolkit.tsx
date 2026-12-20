@@ -11,7 +11,7 @@ const tools = [
   { name: "MySQL", mark: "SQL", description: "The database behind SecureVault, working alongside its PHP application.", href: "#project-0-title", link: "See SecureVault" },
   { name: "Figma", icon: "figma", description: "Planning layouts and turning interface ideas into designs before building." },
   { name: "Framer", icon: "framer", description: "The tool behind the first version of this portfolio.", href: "https://ronanantoque.framer.website/", link: "Visit the original portfolio" },
-  { name: "GitHub", icon: "github", description: "Keeping project code in one place and sharing what I build.", href: "https://github.com/NnaroTaruo", link: "Browse my code" },
+  { name: "GitHub", icon: "github", description: "Keeping project code in one place and sharing what I build.", href: "https://github.com/Wavv24", link: "Browse my code" },
 ];
 
 function ToolMark({ tool }: { tool: typeof tools[number] }) {

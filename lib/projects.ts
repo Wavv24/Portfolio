@@ -12,7 +12,7 @@ export const projects = [
     links: [
       { label: "Live demo", href: "https://securevault.great-site.net/login.php" },
       { label: "Sign-in screenshot", href: "/images/securevault-sign-in.jpg" },
-      { label: "Source code", href: "https://github.com/NnaroTaruo/SecureVault" },
+      { label: "Source code", href: "https://github.com/Wavv24/SecureVault" },
     ],
   },
   {
@@ -25,7 +25,7 @@ export const projects = [
     role: "UI/UX designer, frontend & mobile developer",
     detail: "Contributed interface design, frontend implementation, and mobile development for the app.",
     tools: "React Native · Expo · TypeScript · Express · Prisma · PostgreSQL",
-    links: [{ label: "Source code", href: "https://github.com/NnaroTaruo/Garantiy-Aid" }],
+    links: [{ label: "Source code", href: "https://github.com/Wavv24/Garantiy-Aid" }],
   },
   {
     name: "CampusMart",
@@ -36,7 +36,7 @@ export const projects = [
     description: "A campus marketplace for students and faculty to browse stalls, order products, and arrange campus pickup.",
     detail: "Students can submit listings for approval. Administrators manage stalls, inventory, and listings.",
     tools: "ASP.NET Core MVC · .NET 10 · EF Core · SQL Server · Tailwind CSS",
-    links: [{ label: "Source code", href: "https://github.com/NnaroTaruo/CampusMart" }],
+    links: [{ label: "Source code", href: "https://github.com/Wavv24/CampusMart" }],
   },
   {
     name: "NeuroCube",

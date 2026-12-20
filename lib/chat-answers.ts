@@ -79,7 +79,7 @@ export const topics = {
   assistant: {
     examples: ["How does Wavv work?", "chatbot", "who are you", "who is Wavv", "what can you do", "how does the bot work", "how do you use Python"],
     text: "I’m Wavv, Ronan’s portfolio assistant. I use Python and a small AI model in your browser to match your questions to his portfolio. I can compare projects, explain his Oracle badge or point you to his résumé.",
-    link: { label: "Explore the code", href: "https://github.com/NnaroTaruo/Portfolio/blob/main/public/chat/wavv.py" },
+    link: { label: "Explore the code", href: "https://github.com/Wavv24/Portfolio/blob/main/public/chat/wavv.py" },
     suggestions: ["Why the name Wavv?", "Compare his projects", badgeQuestion],
   },
   intro: {
@@ -151,8 +151,8 @@ export const topics = {
   },
   code: {
     examples: ["GitHub", "source code", "repositories", "repo", "github username", "where is the code"],
-    text: "Ronan shares his code on GitHub as NnaroTaruo. You can find source links for SecureVault, GarantiyAid and CampusMart in Selected work.",
-    link: { label: "Visit GitHub", href: "https://github.com/NnaroTaruo" },
+    text: "Ronan shares his code on GitHub as Wavv24. You can find source links for SecureVault, GarantiyAid and CampusMart in Selected work.",
+    link: { label: "Visit GitHub", href: "https://github.com/Wavv24" },
   },
   resume: {
     examples: ["résumé", "CV", "download", "curriculum vitae", "resume pdf"],

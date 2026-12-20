@@ -52,7 +52,7 @@ Click or tap the water, or focus it and press Enter or Space, to hear a short wa
 
 ## GitHub contributions
 
-The calendar below Selected Work links to [@NnaroTaruo](https://github.com/NnaroTaruo). `components/GitHubActivity.tsx` reads the public GitHub calendar on the server. Next.js revalidates it on demand after one hour. It needs no access token. If GitHub is unavailable or the markup changes, the site labels and dates the saved calendar in `lib/github-snapshot.json`. The snapshot contains only the first date, daily counts and GitHub’s intensity levels. The parser lives in `lib/github-calendar.ts`.
+The calendar below Selected Work links to [@Wavv24](https://github.com/Wavv24). `components/GitHubActivity.tsx` reads the public GitHub calendar on the server. Next.js revalidates it on demand after one hour. It needs no access token. If GitHub is unavailable or the markup changes, the site labels and dates the saved calendar in `lib/github-snapshot.json`. The snapshot contains only the first date, daily counts and GitHub’s intensity levels. The parser lives in `lib/github-calendar.ts`.
 
 The curve plots weekly totals. Hover or tap a square for a daily count, swipe horizontally on smaller screens, or use the arrow keys within the calendar. Home and End jump to the first and last dates.
 

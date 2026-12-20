@@ -96,7 +96,7 @@ export function ContributionChart({ calendar, saved = false }: { calendar: Calen
           <p><strong>{contributions(counts.reduce((sum, n) => sum + n, 0))}</strong> · {counts.filter(Boolean).length} active days</p>
         </div>
         <a href={githubProfile} target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true" />@NnaroTaruo <span aria-hidden="true">↗</span>
+          <span aria-hidden="true" />@Wavv24 <span aria-hidden="true">↗</span>
         </a>
       </div>
       <div className={styles.chart}>

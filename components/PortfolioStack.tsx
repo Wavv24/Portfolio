@@ -101,7 +101,7 @@ export function PortfolioStack() {
           <h2 id="stack-title">This site’s tech stack.</h2>
           <p>Open a track to see how it works.</p>
           <Cassette />
-          <a href="https://github.com/NnaroTaruo/Portfolio" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/Wavv24/Portfolio" target="_blank" rel="noopener noreferrer">
             View source on GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>

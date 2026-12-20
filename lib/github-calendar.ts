@@ -1,5 +1,5 @@
-export const githubProfile = "https://github.com/NnaroTaruo";
-export const calendarUrl = "https://github.com/users/NnaroTaruo/contributions";
+export const githubProfile = "https://github.com/Wavv24";
+export const calendarUrl = "https://github.com/users/Wavv24/contributions";
 
 export type Calendar = {
   start: string;

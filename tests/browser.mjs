@@ -228,7 +228,7 @@ try {
       sum + Number(el.getAttribute("aria-label").split(" · ")[1].split(" ")[0].replaceAll(",", "")), 0));
     check(`${width}px: GitHub calendar contains a year of daily counts matching the total`,
       count >= 365 && count <= 371 && total > 0 && (await github.locator("strong").innerText()).startsWith(total.toLocaleString("en-US")) &&
-      await github.locator("a").getAttribute("href") === "https://github.com/NnaroTaruo");
+      await github.locator("a").getAttribute("href") === "https://github.com/Wavv24");
     check(`${width}px: newest day is visible without horizontal page overflow`, await days.last().evaluate(el =>
       el.getBoundingClientRect().right <= innerWidth && el.getBoundingClientRect().left > 0 && document.documentElement.scrollWidth <= innerWidth));
     await github.screenshot({ path: `${screenshotDirectory}/github-${width}.png`, animations: "disabled" });
@@ -295,7 +295,7 @@ try {
       ["Next.js 16", "React 19", "TypeScript", "HTML5", "CSS Modules", "MicroPython", "WebAssembly", "Model2Vec", "Three.js", "Canvas API", "Formspree", "Spotify Embed", "Playwright", "GitHub", "Vercel"].every(tool => visibleTools.includes(tool)));
     check(`${width}px: stack fits the viewport and links to the repository`,
       await stack.evaluate(el => el.scrollWidth <= innerWidth) &&
-      await stack.getByRole("link", { name: "View source on GitHub" }).getAttribute("href") === "https://github.com/NnaroTaruo/Portfolio");
+      await stack.getByRole("link", { name: "View source on GitHub" }).getAttribute("href") === "https://github.com/Wavv24/Portfolio");
     const motion = () => stack.locator("[data-reel], summary i").evaluateAll(items => items.map(el => getComputedStyle(el).transform));
     const start = await motion();
     await page.waitForTimeout(220);
@@ -383,7 +383,7 @@ try {
   const pdf = await page.request.get(new URL(resume, base).href);
   check("Résumé link serves original PDF", pdf.ok() && (await pdf.body()).subarray(0, 4).toString() === "%PDF");
   check("Résumé has download filename", !!await page.getByRole("link", { name: "Download résumé" }).getAttribute("download"));
-  for (const href of ["https://github.com/NnaroTaruo/SecureVault", "https://github.com/NnaroTaruo/Garantiy-Aid", "https://github.com/NnaroTaruo/CampusMart", "https://securevault.great-site.net/login.php"]) {
+  for (const href of ["https://github.com/Wavv24/SecureVault", "https://github.com/Wavv24/Garantiy-Aid", "https://github.com/Wavv24/CampusMart", "https://securevault.great-site.net/login.php"]) {
     check(`Original project link: ${href}`, await page.locator(`a[href="${href}"]`).count() === 1);
   }
   const icon = await page.locator('link[rel="icon"]').first().getAttribute("href");
@@ -421,7 +421,7 @@ try {
     await toolkit.getByRole("button", { name, exact: true }).click();
     check(`Toolkit field card: ${name}`, await toolkit.locator("#tool-note-title").textContent() === name && (await toolkit.locator(".tool-note p").textContent()).length > 20);
   }
-  check("Toolkit preserves original Framer and GitHub destinations", await toolkit.getByRole("link", { name: "Browse my code", exact: true }).getAttribute("href") === "https://github.com/NnaroTaruo");
+  check("Toolkit preserves original Framer and GitHub destinations", await toolkit.getByRole("link", { name: "Browse my code", exact: true }).getAttribute("href") === "https://github.com/Wavv24");
   await toolkit.getByRole("button", { name: "Framer", exact: true }).click();
   check("Toolkit links to the original portfolio", await toolkit.getByRole("link", { name: "Visit the original portfolio", exact: true }).getAttribute("href") === "https://ronanantoque.framer.website/");
   const garden = page.getByRole("group", { name: "Interactive neural garden", exact: true });
